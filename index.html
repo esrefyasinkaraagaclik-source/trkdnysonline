@@ -1,0 +1,2980 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türk Dünyası Dijital Sergisi · Kültür Kaşifi</title>
+  <meta name="description" content="Türk dünyasının millî ve manevi değerlerini, şahsiyetlerini, eserlerini, mutfak, müzik ve gelenek kültürünü kendi kendine anlatan animasyonlu ve oyunlu dijital sergi." />
+  <meta property="og:title" content="Türk Dünyası Dijital Sergisi · Kültür Kaşifi" />
+  <meta property="og:description" content="Altı renkli durakta oynayarak, dinleyerek ve keşfederek Türk dünyasının ortak kültür mirasını tanıtan tek dosyalık çevrimdışı sergi." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --paper: #fbf9f5;
+      --paper-alt: #f3eee5;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --ink-soft: #4e4742;
+      --ink-muted: #6e655e;
+      --line: #e2dad0;
+      --line-strong: #cfc4b6;
+
+      --c-values: #a9442e;
+      --c-values-soft: #f7ebe7;
+      --c-figures: #0f767f;
+      --c-figures-soft: #e5f2f3;
+      --c-works: #9f6d12;
+      --c-works-soft: #f7f0de;
+      --c-cuisine: #1f4c8f;
+      --c-cuisine-soft: #e8eef8;
+      --c-music: #22694a;
+      --c-music-soft: #e6f2ec;
+      --c-traditions: #3e3885;
+      --c-traditions-soft: #ecebf6;
+
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+      --container: 1180px;
+      --header-h: 62px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--font-sans); font-size: 15.5px; line-height: 1.62; background: var(--paper); color: var(--ink); overflow-x: clip; }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3, h4 { margin: 0; font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; color: var(--ink); }
+    p { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
+
+    /* Üst Menü ve Renkli Harita Şeridi */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 249, 245, 0.96);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-family: var(--font-serif); font-size: 1.06rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .top-nav { display: flex; align-items: center; gap: 18px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .nav-link {
+      position: relative; font-size: 0.87rem; font-weight: 500; color: var(--ink-soft);
+      white-space: nowrap; flex-shrink: 0; padding-block: 6px; transition: color 180ms var(--ease);
+    }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      background: var(--link-accent, var(--ink)); transform: scaleX(0); transform-origin: left center;
+      transition: transform 200ms var(--ease);
+    }
+    .nav-link:hover, .nav-link.is-active { color: var(--ink); }
+    .nav-link.is-active::after, .nav-link:hover::after { transform: scaleX(1); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; font-size: 0.84rem; font-weight: 600; border-radius: 7px;
+      border: 1px solid transparent; white-space: nowrap; flex-shrink: 0; min-height: 38px;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 130ms var(--ease);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary { background: var(--ink); color: #fbf9f5; }
+    .btn-primary:hover:not(:disabled) { background: #342f2a; }
+    .btn-accent { background: var(--slide-accent, var(--c-values)); color: #fff; }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+    .btn-secondary:hover:not(:disabled) { background: var(--paper-alt); }
+    .btn-sm { min-height: 33px; padding: 5px 11px; font-size: 0.79rem; }
+
+    .spectrum-bar { display: grid; grid-template-columns: repeat(6, 1fr); height: 5px; width: 100%; background: var(--line); }
+    .spectrum-seg { display: block; width: 100%; height: 100%; background: var(--seg-color); opacity: 0.42; transition: opacity 200ms var(--ease); }
+    .spectrum-seg:hover, .spectrum-seg.is-active, .spectrum-seg.is-done { opacity: 1; }
+
+    /* Kapak Bölümü */
+    .hero { padding-block: 40px 44px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 40px; align-items: center; }
+    .eyebrow { font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 12px; }
+    .hero-title { font-size: clamp(2.1rem, 3.7vw, 3.25rem); line-height: 1.09; margin-bottom: 16px; }
+    .hero-lead { font-size: 1.02rem; line-height: 1.66; color: var(--ink-soft); max-width: 54ch; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-bottom: 22px; }
+    .hero-meta { font-size: 0.83rem; color: var(--ink-muted); padding-top: 16px; border-top: 1px solid var(--line); max-width: 54ch; }
+
+    .plate-frame { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px; overflow: hidden; }
+    .plate-visual { width: 100%; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: var(--paper-alt); }
+    .plate-visual svg { width: 100%; height: 100%; display: block; }
+    .plate-caption { margin-top: 9px; font-size: 0.8rem; font-style: italic; font-family: var(--font-serif); color: var(--ink-muted); line-height: 1.42; }
+
+    /* Oyunlaştırma İlerleme Şeridi ve 6 İstasyon */
+    .route-map { padding-block: 26px; border-bottom: 1px solid var(--line); background: var(--paper-alt); }
+    .route-map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 18px; margin-bottom: 15px; }
+    .route-map-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; }
+    .route-map-note { font-size: 0.83rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .route-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 11px; }
+    .route-tile {
+      display: flex; flex-direction: column; gap: 5px; padding: 12px 13px;
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--tile-color);
+      border-radius: 7px; text-align: left;
+      transition: transform 160ms var(--ease), border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .route-tile:hover { transform: translateY(-2px); border-color: var(--tile-color); }
+    .route-tile.is-active, .route-tile.is-unlocked { background: var(--tile-soft); border-color: var(--tile-color); }
+    .route-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .route-num { font-size: 0.77rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--tile-color); }
+    .route-state { font-size: 0.78rem; color: var(--tile-color); }
+    .route-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); line-height: 1.28; }
+    .route-action { font-size: 0.74rem; color: var(--ink-muted); margin-top: auto; }
+
+    /* Sergi Bölümleri */
+    .chapter { padding-block: 62px; border-bottom: 1px solid var(--line); scroll-margin-top: 74px; }
+    .chapter-alt { background: var(--paper-alt); }
+    .chapter-head { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 40px; align-items: center; margin-bottom: 34px; }
+    .chapter-head.is-reversed .chapter-intro { order: 2; }
+    .chapter-head.is-reversed .plate-frame { order: 1; }
+    .chapter-kicker { font-size: 0.82rem; font-weight: 600; color: var(--accent); margin-bottom: 9px; font-variant-numeric: tabular-nums; }
+    .chapter-title { font-size: clamp(1.7rem, 2.7vw, 2.38rem); line-height: 1.15; margin-bottom: 14px; }
+    .chapter-lead { font-size: 0.98rem; line-height: 1.7; color: var(--ink-soft); max-width: 58ch; }
+    .chapter-lead.drop-cap::first-letter { font-family: var(--font-serif); font-size: 2.8rem; font-weight: 600; line-height: 0.86; float: left; margin: 4px 10px 0 0; color: var(--accent); }
+    .chapter-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chapter-quote { margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line-strong); font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; line-height: 1.56; color: var(--ink); max-width: 54ch; }
+    .chapter-quote span { display: block; margin-top: 5px; font-family: var(--font-sans); font-style: normal; font-size: 0.79rem; color: var(--ink-muted); }
+
+    /* Süzgeç Çubuğu */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 22px; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; width: fit-content; max-width: 100%; }
+    .chapter-alt .filter-bar { background: var(--paper); }
+    .filter-btn { border: 0; background: transparent; color: var(--ink-soft); font-size: 0.83rem; font-weight: 500; padding: 6px 13px; border-radius: 5px; white-space: nowrap; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+    .filter-btn:hover { color: var(--ink); background: var(--paper-alt); }
+    .filter-btn.is-active { background: var(--accent); color: #fff; }
+
+    /* Merak Kartları (Tıklanabilir Keşif!) */
+    .entry-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .entry-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .entry-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px;
+      display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+      transition: border-color 170ms var(--ease), transform 170ms var(--ease), background-color 170ms var(--ease);
+    }
+    .entry-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .entry-card.is-hidden { display: none; }
+    .entry-card.is-wide { grid-column: span 2; background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 28%, var(--line)); }
+    .entry-meta { font-size: 0.77rem; font-weight: 600; color: var(--accent); display: flex; justify-content: space-between; gap: 8px; }
+    .entry-title { font-family: var(--font-serif); font-size: 1.16rem; line-height: 1.28; color: var(--ink); }
+    .entry-text { font-size: 0.9rem; line-height: 1.6; color: var(--ink-soft); }
+    .entry-secret {
+      display: none; margin-top: 6px; padding: 10px 12px; border-radius: 6px;
+      background: var(--accent-soft); font-size: 0.84rem; line-height: 1.5; color: var(--ink);
+      animation: popBounce 240ms var(--ease);
+    }
+    .entry-card.is-revealed .entry-secret { display: block; }
+    .entry-sub { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* Özel Nevruz Vurgusu */
+    .nevruz-spotlight {
+      margin-top: 24px; padding: 26px; border-radius: 10px;
+      background: linear-gradient(135deg, #211e50 0%, #373178 60%, #5b3b78 100%);
+      color: #f9f7f2; display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr); gap: 24px; align-items: center;
+    }
+    .nevruz-spotlight h3 { color: #fff; font-size: clamp(1.3rem, 2vw, 1.7rem); margin-bottom: 9px; }
+    .nevruz-kicker { font-size: 0.8rem; font-weight: 600; color: #f7c96d; margin-bottom: 7px; }
+    .nevruz-spotlight p { color: rgba(249, 247, 242, 0.92); font-size: 0.94rem; line-height: 1.66; max-width: 60ch; }
+    .nevruz-symbols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .nevruz-item { padding: 11px 13px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 6px; background: rgba(255, 255, 255, 0.06); }
+    .nevruz-item strong { display: block; font-family: var(--font-serif); font-size: 0.95rem; color: #fde3a4; margin-bottom: 2px; }
+    .nevruz-item span { font-size: 0.78rem; color: rgba(249, 247, 242, 0.88); line-height: 1.38; display: block; }
+
+    .note-strip {
+      margin-top: 20px; padding: 16px 20px; background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line)); border-radius: 8px;
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 22px;
+    }
+    .note-strip strong { font-family: var(--font-serif); font-size: 1rem; color: var(--ink); }
+    .note-strip span { font-size: 0.89rem; color: var(--ink-soft); max-width: 72ch; line-height: 1.56; }
+
+    /* Kapanış / Alt Bilgi */
+    .site-footer { padding-block: 46px 38px; background: var(--paper-alt); }
+    .footer-grid { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line-strong); }
+    .footer-title { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 7px; }
+    .footer-text { color: var(--ink-soft); max-width: 58ch; font-size: 0.94rem; }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom { padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.81rem; color: var(--ink-muted); }
+
+    /* === TAM EKRAN OYUN & ANLATIM SAHNESİ === */
+    body.is-presenting { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
+    .chapter.is-returned { animation: chapterReturnPulse 1.5s var(--ease); }
+    @keyframes chapterReturnPulse {
+      0% { box-shadow: inset 0 0 0 0 rgba(28, 25, 23, 0); background-color: transparent; }
+      25% { box-shadow: inset 0 0 0 3px var(--accent, var(--ink)); background-color: color-mix(in srgb, var(--accent-soft, #f3eee5) 70%, transparent); }
+      100% { box-shadow: inset 0 0 0 0 rgba(28, 25, 23, 0); background-color: transparent; }
+    }
+    .deck-overlay {
+      position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column;
+      height: 100vh; height: 100dvh; width: 100vw; background: var(--paper); color: var(--ink);
+    }
+    .deck-overlay.is-open { display: flex; }
+
+    .deck-top {
+      height: 54px; padding-inline: 20px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); flex-shrink: 0;
+    }
+    .deck-top-left, .deck-top-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .deck-brand { font-family: var(--font-serif); font-weight: 700; font-size: 0.94rem; white-space: nowrap; }
+    .deck-count { font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--ink-muted); white-space: nowrap; }
+    .deck-stars {
+      font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums;
+      color: #825305; background: #f8efd4; border: 1px solid #e1cb91;
+      border-radius: 6px; padding: 4px 10px; white-space: nowrap;
+    }
+    .deck-toggle.is-on { background: var(--slide-accent, var(--ink)); color: #fff; border-color: transparent; }
+
+    .deck-accent-line { height: 4px; width: 100%; background: var(--slide-accent, var(--ink)); transition: background-color 260ms var(--ease); flex-shrink: 0; }
+
+    /* Kendiliğinden Hikâye Anlatan Çubuk */
+    .story-progress { height: 3px; width: 100%; background: transparent; flex-shrink: 0; overflow: hidden; }
+    .story-progress-fill { height: 100%; width: 0%; background: var(--slide-accent, var(--ink)); opacity: 0.7; transition: width 160ms linear; }
+
+    .deck-stage {
+      flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
+      align-items: center; padding: 14px 24px 20px; gap: 12px; position: relative;
+      background:
+        radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--slide-accent, #1c1917) 8%, transparent), transparent 44%),
+        radial-gradient(circle at 92% 88%, color-mix(in srgb, var(--slide-accent, #1c1917) 9%, transparent), transparent 42%),
+        var(--paper);
+    }
+
+    /* Canlı Rehber Maskot & Anlatıcı Kutusu */
+    .narrator-bar {
+      width: 100%; max-width: 1140px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 10px; padding: 9px 14px; display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 2px 10px rgba(28, 25, 23, 0.04); flex-shrink: 0;
+    }
+    .guide-mascot {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: var(--slide-accent, var(--ink)); display: flex; align-items: center; justify-content: center;
+      transition: background-color 260ms var(--ease), transform 220ms var(--ease);
+    }
+    .guide-mascot.is-talking { animation: mascotBob 480ms ease-in-out infinite; }
+    .guide-mascot.is-happy { animation: popBounce 380ms var(--ease); }
+    .narrator-copy { flex: 1; min-width: 0; }
+    .narrator-label { font-size: 0.72rem; font-weight: 700; color: var(--slide-accent, var(--ink)); margin-bottom: 1px; }
+    .narrator-text { font-size: 0.89rem; line-height: 1.4; color: var(--ink); min-height: 2.8em; display: flex; align-items: center; }
+    .narrator-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Slayt Yapısı */
+    .deck-slide { display: none; width: 100%; max-width: 1140px; }
+    .deck-slide.is-active {
+      display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+      gap: 24px; align-items: center; animation: slideNext 340ms var(--ease);
+    }
+    .deck-slide.is-active.dir-prev { animation: slidePrev 340ms var(--ease); }
+    .deck-slide.is-centered.is-active { grid-template-columns: minmax(0, 1fr); max-width: 940px; text-align: center; }
+
+    .deck-kicker { font-size: 0.78rem; font-weight: 700; color: var(--slide-accent, var(--ink)); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .deck-title { font-family: var(--font-serif); font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.14; margin-bottom: 8px; }
+    .deck-lead { font-size: 0.92rem; line-height: 1.54; color: var(--ink-soft); margin-bottom: 12px; }
+
+    .deck-visual {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px;
+      position: relative; overflow: hidden; transition: box-shadow 240ms var(--ease);
+    }
+    .deck-visual.is-flaring { box-shadow: 0 0 0 3px rgba(245, 169, 54, 0.65), 0 12px 30px rgba(230, 92, 46, 0.3); }
+    .deck-visual.is-rippling { box-shadow: 0 0 0 3px color-mix(in srgb, var(--slide-accent, #22694a) 45%, transparent), 0 10px 24px rgba(34, 105, 74, 0.22); }
+    .deck-visual-caption { margin-top: 7px; font-size: 0.77rem; color: var(--ink-muted); text-align: center; font-family: var(--font-serif); font-style: italic; }
+
+    .stage-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 10px; }
+    .fx-spark { position: absolute; bottom: 20%; width: 9px; height: 9px; border-radius: 50%; animation: sparkRise 1.1s ease-out forwards; }
+    .fx-petal { position: absolute; top: 0; width: 11px; height: 11px; border-radius: 60% 0 60% 0; animation: petalFall 1.8s ease-out forwards; }
+    .global-fx { position: fixed; inset: 0; pointer-events: none; z-index: 10001; overflow: hidden; }
+
+    /* Oyun Paneli */
+    .play-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
+    .play-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .play-title { font-family: var(--font-serif); font-size: 0.99rem; font-weight: 700; color: var(--ink); }
+    .play-progress { font-size: 0.77rem; font-weight: 700; color: var(--slide-accent, var(--ink)); font-variant-numeric: tabular-nums; }
+
+    .quiz-prompt {
+      font-size: 0.91rem; font-weight: 600; color: var(--ink); line-height: 1.44;
+      padding: 10px 12px; border-radius: 7px;
+      background: color-mix(in srgb, var(--slide-accent, var(--ink)) 8%, var(--paper));
+    }
+    .play-feedback {
+      font-size: 0.84rem; line-height: 1.44; padding: 8px 11px; border-radius: 6px;
+      background: var(--paper-alt); color: var(--ink-soft); border: 1px solid var(--line); min-height: 36px;
+    }
+    .play-feedback.is-good { background: #e7f4ec; border-color: #7cc097; color: #15472b; animation: popBounce 260ms var(--ease); }
+    .play-feedback.is-retry { background: #fbf0e8; border-color: #dfa98a; color: #7b3416; animation: shakeSoft 260ms ease-in-out; }
+
+    .choice-grid { display: grid; gap: 7px; }
+    .choice-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice-btn {
+      text-align: left; padding: 9px 12px; border-radius: 7px; border: 1px solid var(--line-strong);
+      background: var(--surface); font-size: 0.84rem; font-weight: 500; line-height: 1.36; color: var(--ink);
+      transition: transform 130ms var(--ease), border-color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--slide-accent, var(--ink)); background: var(--paper); transform: translateY(-1px); }
+    .choice-btn.is-correct { background: #e6f4ec; border-color: #2c7a4f; color: #144429; font-weight: 600; }
+    .choice-btn.is-wrong { background: #faeae5; border-color: #b4432c; color: #7d2817; }
+
+    /* Slayt 1: Portallar */
+    .route-stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .route-stop-btn {
+      text-align: left; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line);
+      border-top: 3px solid var(--stop-c, var(--ink)); background: var(--paper);
+      transition: transform 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    .route-stop-btn:hover { transform: translateY(-2px); background: var(--surface); }
+    .route-stop-btn strong { display: block; font-size: 0.86rem; color: var(--ink); }
+    .route-stop-btn span { display: block; font-size: 0.75rem; color: var(--ink-muted); }
+
+    /* Slayt 3: Şahsiyetler Kart Şeridi */
+    .mini-chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mini-chip {
+      padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper);
+      font-size: 0.75rem; font-weight: 600; color: var(--ink-soft);
+      transition: background-color 130ms var(--ease), border-color 130ms var(--ease), color 130ms var(--ease);
+    }
+    .mini-chip:hover, .mini-chip.is-seen { background: var(--c-figures-soft); border-color: var(--c-figures); color: var(--c-figures); }
+
+    /* Slayt 4: Raflar */
+    .sort-card-box { padding: 10px 12px; border-radius: 8px; background: var(--c-works-soft); border: 1px solid #e2cfa1; text-align: center; }
+    .sort-card-box strong { display: block; font-family: var(--font-serif); font-size: 1.1rem; color: var(--ink); }
+    .sort-card-box span { display: block; font-size: 0.79rem; color: var(--ink-soft); margin-top: 2px; }
+    .sort-bins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .sort-bin-btn { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); font-weight: 600; font-size: 0.84rem; transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 130ms var(--ease); }
+    .sort-bin-btn:hover:not(:disabled) { background: var(--c-works-soft); border-color: var(--c-works); transform: translateY(-1px); }
+    .sort-shelf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .sort-shelf { padding: 7px 9px; border-radius: 6px; background: var(--paper); border: 1px dashed var(--line-strong); font-size: 0.76rem; color: var(--ink-muted); min-height: 52px; }
+    .sort-shelf strong { display: block; color: var(--ink); margin-bottom: 3px; font-size: 0.76rem; }
+    .shelf-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .shelf-tag { background: #efe1bc; color: #5c3d08; padding: 2px 6px; border-radius: 4px; font-size: 0.71rem; font-weight: 600; animation: popBounce 240ms var(--ease); }
+
+    /* Slayt 5: Sini Tepsisi */
+    .table-tray {
+      background: linear-gradient(145deg, #163360, #235299); border: 3px solid #d9b468; border-radius: 12px;
+      padding: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; min-height: 62px;
+    }
+    .tray-empty-hint { font-size: 0.8rem; color: rgba(255, 255, 255, 0.86); }
+    .tray-dish { padding: 5px 10px; border-radius: 999px; background: #fbf8f1; color: #163360; font-size: 0.78rem; font-weight: 700; animation: popBounce 280ms var(--ease); }
+    .dish-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .dish-btn { padding: 8px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 0.8rem; font-weight: 600; transition: transform 130ms var(--ease), background-color 130ms var(--ease), border-color 130ms var(--ease); }
+    .dish-btn:hover { border-color: var(--c-cuisine); background: var(--c-cuisine-soft); transform: translateY(-1px); }
+    .dish-btn.is-placed { background: var(--c-cuisine-soft); border-color: var(--c-cuisine); color: var(--c-cuisine); }
+
+    /* Slayt 6: Çalgılar */
+    .inst-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .inst-btn {
+      padding: 8px 7px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: transform 120ms var(--ease), background-color 130ms var(--ease), border-color 130ms var(--ease);
+    }
+    .inst-btn svg { width: 34px; height: 34px; display: block; margin-bottom: 2px; }
+    .inst-btn strong { display: block; font-size: 0.84rem; color: var(--ink); line-height: 1.2; }
+    .inst-btn span { display: block; font-size: 0.7rem; color: var(--ink-muted); line-height: 1.2; }
+    .inst-btn:hover { background: var(--c-music-soft); border-color: var(--c-music); transform: translateY(-1px); }
+    .inst-btn.is-playing { background: var(--c-music-soft); border-color: var(--c-music); box-shadow: 0 0 0 2px rgba(34, 105, 74, 0.25); }
+    .inst-btn.is-correct { background: #e6f4ec; border-color: #2c7a4f; }
+    .inst-btn.is-wrong { background: #faeae5; border-color: #b4432c; }
+    .inst-svg-tile { transition: opacity 200ms var(--ease), stroke 200ms var(--ease), stroke-width 200ms var(--ease), transform 150ms var(--ease); }
+    #gorselMuzik .inst-svg-tile { cursor: pointer; }
+    #gorselMuzik .inst-svg-tile:hover rect.tile-bg { stroke: #fde3a4; stroke-width: 2; }
+    .inst-svg-tile.is-lit rect.tile-bg { fill: #2b7f5a; stroke: #fde3a4; stroke-width: 3; }
+
+    /* Slayt 7: Nevruz Şenliği */
+    .trad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .trad-btn { text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); transition: transform 130ms var(--ease), background-color 130ms var(--ease), border-color 130ms var(--ease); }
+    .trad-btn strong { display: block; font-size: 0.84rem; color: var(--ink); }
+    .trad-btn span { display: block; font-size: 0.73rem; color: var(--ink-muted); }
+    .trad-btn:hover, .trad-btn.is-done { background: var(--c-traditions-soft); border-color: var(--c-traditions); transform: translateY(-1px); }
+    .egg-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 4px 0; }
+    .egg-btn { width: 42px; height: 50px; border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%; border: 2px solid rgba(255, 255, 255, 0.75); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16); font-size: 0.67rem; font-weight: 700; color: #fff; transition: transform 130ms var(--ease); }
+    .egg-btn:hover { transform: scale(1.09) rotate(-5deg); }
+    .egg-btn:active { transform: scale(0.92) rotate(7deg); }
+
+    /* Slayt 8: Final Rozetleri */
+    .rank-line { font-size: 0.92rem; font-weight: 700; color: var(--c-works); margin-bottom: 10px; }
+    .deck-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 10px 0 14px; text-align: left; }
+    .deck-summary-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--tile-color); border-radius: 7px; padding: 9px 11px; opacity: 0.62; transition: opacity 220ms var(--ease), transform 220ms var(--ease), border-color 220ms var(--ease); }
+    .deck-summary-card.is-earned { opacity: 1; border-color: var(--tile-color); transform: translateY(-2px); }
+    .deck-summary-card strong { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-serif); font-size: 0.9rem; margin-bottom: 2px; }
+    .deck-summary-card span { font-size: 0.74rem; color: var(--ink-muted); line-height: 1.32; display: block; }
+
+    /* Alt Geçiş Çubuğu */
+    .deck-bottom { height: 56px; padding-inline: 20px; border-top: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .deck-dots { display: flex; align-items: center; gap: 7px; flex: 1; max-width: 390px; justify-content: center; }
+    .deck-dot { height: 7px; flex: 1; max-width: 40px; border: 0; border-radius: 4px; background: var(--line); padding: 0; transition: background-color 180ms var(--ease), transform 180ms var(--ease); }
+    .deck-dot.is-active { background: var(--dot-color, var(--ink)); transform: scaleY(1.3); }
+    .deck-hint { font-size: 0.75rem; color: var(--ink-muted); white-space: nowrap; }
+
+    /* Hareketler */
+    @keyframes slideNext { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slidePrev { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes mascotBob { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
+    @keyframes popBounce { 0% { transform: scale(0.9); opacity: 0; } 65% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes shakeSoft { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    @keyframes sparkRise { 0% { opacity: 0; transform: translateY(8px) scale(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-88px) translateX(var(--dx, 0px)) scale(1.1); } }
+    @keyframes petalFall { 0% { opacity: 1; transform: translateY(-10px) rotate(0deg); } 100% { opacity: 0; transform: translateY(290px) translateX(var(--dx, 0px)) rotate(360deg); } }
+
+    /* Duyarlı Ekran Kuralları */
+    @media (max-width: 1080px) {
+      .route-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .entry-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .header-inner { height: auto; min-height: 58px; flex-wrap: wrap; padding-block: 10px; gap: 10px 14px; }
+      .top-nav { order: 3; width: 100%; padding-top: 5px; border-top: 1px solid var(--line); }
+      .hero-grid, .chapter-head, .nevruz-spotlight, .deck-slide.is-active { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .chapter-head.is-reversed .chapter-intro, .chapter-head.is-reversed .plate-frame { order: initial; }
+      .deck-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .deck-hint { display: none; }
+      .deck-stage { padding: 12px 16px 20px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding-inline: 16px; }
+      .route-grid, .entry-grid-3, .entry-grid-2, .nevruz-symbols, .deck-summary-grid,
+      .route-stops, .choice-grid.cols-3, .choice-grid.cols-2, .sort-bins, .sort-shelf-grid,
+      .dish-picker, .inst-grid, .trad-grid { grid-template-columns: minmax(0, 1fr); }
+      .entry-card.is-wide { grid-column: span 1; }
+      .hero { padding-block: 26px 32px; }
+      .chapter { padding-block: 42px; }
+      .deck-top { height: auto; min-height: 52px; padding: 8px 10px; flex-wrap: wrap; }
+      .deck-top-right { flex-wrap: wrap; }
+      .deck-brand { font-size: 0.86rem; }
+      .narrator-bar { flex-wrap: wrap; padding: 9px 11px; }
+      .narrator-btns { width: 100%; justify-content: flex-end; }
+      .deck-bottom { padding-inline: 12px; }
+      .btn { min-height: 40px; padding: 7px 11px; font-size: 0.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Yazdırma ve PDF Düzeni */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body { background: #fff !important; color: #1c1917 !important; font-size: 10.5pt; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .site-header, .header-actions, .hero-actions, .chapter-actions, .filter-bar, .footer-actions, .deck-overlay, .global-fx { display: none !important; }
+      .hero, .chapter { padding-block: 14px !important; break-after: page; page-break-after: always; background: #fff !important; border: 0 !important; }
+      .route-map { break-after: avoid; page-break-after: avoid; background: #f5f2ec !important; padding-block: 12px !important; }
+      .chapter-head, .hero-grid { grid-template-columns: 1fr 1fr !important; gap: 16px !important; margin-bottom: 16px !important; }
+      .entry-grid-3 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .entry-card, .entry-card.is-hidden { display: flex !important; break-inside: avoid; padding: 11px !important; border-color: #d6cec2 !important; }
+      .entry-card.is-wide { grid-column: span 2 !important; }
+      .entry-secret { display: block !important; background: #f5f1e8 !important; }
+      .nevruz-spotlight { grid-template-columns: 1.2fr 0.8fr !important; break-inside: avoid; padding: 14px !important; }
+      .plate-frame, .note-strip { break-inside: avoid; }
+      .site-footer { background: #fff !important; padding-block: 16px !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="global-fx" id="genelEfekt" aria-hidden="true"></div>
+
+  <!-- Üst Menü ve Renkli Harita Şeridi -->
+  <header class="site-header" id="ustMenu">
+    <div class="container header-inner">
+      <a href="#kapak" class="brand">Türk Dünyası Sergisi</a>
+      <nav class="top-nav" aria-label="Sergi bölümleri">
+        <a href="#degerler" class="nav-link" data-section="degerler" style="--link-accent: var(--c-values);">Değerler</a>
+        <a href="#sahsiyetler" class="nav-link" data-section="sahsiyetler" style="--link-accent: var(--c-figures);">Şahsiyetler</a>
+        <a href="#eserler" class="nav-link" data-section="eserler" style="--link-accent: var(--c-works);">Eserler</a>
+        <a href="#mutfak" class="nav-link" data-section="mutfak" style="--link-accent: var(--c-cuisine);">Mutfak</a>
+        <a href="#muzik" class="nav-link" data-section="muzik" style="--link-accent: var(--c-music);">Müzik</a>
+        <a href="#gelenekler" class="nav-link" data-section="gelenekler" style="--link-accent: var(--c-traditions);">Gelenekler</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btnSunumAc">Oyunu Başlat</button>
+        <button type="button" class="btn btn-secondary" id="btnYazdir">Yazdır / PDF</button>
+      </div>
+    </div>
+    <div class="spectrum-bar" aria-label="Konu başlıkları renkli haritası">
+      <a href="#degerler" class="spectrum-seg" data-section="degerler" style="--seg-color: var(--c-values);" title="1. Millî ve Manevi Değerler"></a>
+      <a href="#sahsiyetler" class="spectrum-seg" data-section="sahsiyetler" style="--seg-color: var(--c-figures);" title="2. Önde Gelen Şahsiyetler"></a>
+      <a href="#eserler" class="spectrum-seg" data-section="eserler" style="--seg-color: var(--c-works);" title="3. Önemli Eserler"></a>
+      <a href="#mutfak" class="spectrum-seg" data-section="mutfak" style="--seg-color: var(--c-cuisine);" title="4. Ortak Lezzetler"></a>
+      <a href="#muzik" class="spectrum-seg" data-section="muzik" style="--seg-color: var(--c-music);" title="5. Müzik Kültürü"></a>
+      <a href="#gelenekler" class="spectrum-seg" data-section="gelenekler" style="--seg-color: var(--c-traditions);" title="6. Gelenek ve Görenekler"></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Kapak Bölümü -->
+    <section class="hero" id="kapak">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Bireysel Okul Ödevi · Etkileşimli Kültür Oyunu ve Sergi</p>
+          <h1 class="hero-title">Türk Dünyası: Kültür Kaşifi Macerası</h1>
+          <p class="hero-lead">
+            Sıradan bir sergi gibi okumak yerine kendi kendine anlatan rehberle yola çık! Bilmeceleri çöz, eserleri raflara yerleştir, ortak sofrayı kur, çalgılara dokunarak seslerini duy ve Nevruz ateşini yakarak altı durağı oynayarak keşfet.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="btnHeroSunum">Oyunlu Sunumu Başlat</button>
+            <button type="button" class="btn btn-secondary" id="btnOtoBaslat">Kendi Kendine Anlat</button>
+            <a href="#harita" class="btn btn-secondary">Haritayı Gör</a>
+          </div>
+          <p class="hero-meta">
+            6 renkli durak · 7 özgün çizim · Canlı sesli anlatım · Çalgı sesleri ve mini oyunlar · Tamamen çevrimdışı
+          </p>
+        </div>
+        <figure class="plate-frame">
+          <div class="plate-visual" id="slot-cover">
+            <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Türk dünyasının ortak coğrafyasını, dağ siluetlerini ve sekiz köşeli yıldızı gösteren kapak çizimi">
+              <defs>
+                <linearGradient id="gCoverSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#19334d"/><stop offset="52%" stop-color="#2c5973"/><stop offset="100%" stop-color="#d89d58"/></linearGradient>
+                <linearGradient id="gCoverSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f9dfa1"/><stop offset="100%" stop-color="#d9893d"/></linearGradient>
+                <pattern id="pArchGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="#fff" stroke-opacity="0.06" stroke-width="1"/></pattern>
+              </defs>
+              <rect width="800" height="500" fill="url(#gCoverSky)"/>
+              <rect width="800" height="500" fill="url(#pArchGrid)"/>
+              <circle cx="400" cy="245" r="148" fill="none" stroke="#f7dfa4" stroke-opacity="0.24" stroke-width="1.2"/>
+              <circle cx="400" cy="245" r="112" fill="none" stroke="#f7dfa4" stroke-opacity="0.34" stroke-width="1.3" stroke-dasharray="6 6"/>
+              <circle cx="400" cy="245" r="76" fill="url(#gCoverSun)" opacity="0.96"/>
+              <g transform="translate(400,245)">
+                <rect x="-44" y="-44" width="88" height="88" fill="none" stroke="#1c354c" stroke-width="2.5"/>
+                <rect x="-44" y="-44" width="88" height="88" fill="none" stroke="#1c354c" stroke-width="2.5" transform="rotate(45)"/>
+                <circle r="19" fill="#1c354c"/>
+                <path d="M5 -10 A11 11 0 1 0 5 10 A8.5 8.5 0 1 1 5 -10 Z" fill="#f7dfa4"/>
+              </g>
+              <path d="M60 355 Q230 220 400 245 T740 315" fill="none" stroke="#fbf3df" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="5 5"/>
+              <g fill="#fbf3df"><circle cx="145" cy="306" r="4.5"/><circle cx="272" cy="259" r="4.5"/><circle cx="526" cy="260" r="4.5"/><circle cx="660" cy="296" r="4.5"/></g>
+              <path d="M0 378 L95 310 L175 348 L265 292 L352 350 L448 308 L535 352 L640 286 L732 338 L800 310 L800 500 L0 500 Z" fill="#233d54" opacity="0.88"/>
+              <path d="M0 406 L120 356 L220 392 L345 346 L465 394 L595 348 L708 386 L800 356 L800 500 L0 500 Z" fill="#182b3d"/>
+              <rect x="0" y="452" width="800" height="48" fill="#122130"/>
+              <g fill="none" stroke="#d99f53" stroke-width="1.6" opacity="0.85">
+                <path d="M0 462 L800 462 M0 490 L800 490"/>
+                <path d="M20 476 L40 466 L60 476 L40 486 Z M100 476 L120 466 L140 476 L120 486 Z M180 476 L200 466 L220 476 L200 486 Z M260 476 L280 466 L300 476 L280 486 Z M340 476 L360 466 L380 476 L360 486 Z M420 476 L440 466 L460 476 L440 486 Z M500 476 L520 466 L540 476 L520 486 Z M580 476 L600 466 L620 476 L600 486 Z M660 476 L680 466 L700 476 L680 486 Z M740 476 L760 466 L780 476 L760 486 Z"/>
+              </g>
+              <g transform="translate(310,432)">
+                <rect x="0" y="0" width="24" height="5" rx="2" fill="#a9442e"/><rect x="31" y="0" width="24" height="5" rx="2" fill="#0f767f"/>
+                <rect x="62" y="0" width="24" height="5" rx="2" fill="#d9a12d"/><rect x="93" y="0" width="24" height="5" rx="2" fill="#3b73c4"/>
+                <rect x="124" y="0" width="24" height="5" rx="2" fill="#389b6e"/><rect x="155" y="0" width="24" height="5" rx="2" fill="#6d65c9"/>
+              </g>
+              <rect x="16" y="16" width="768" height="468" fill="none" stroke="#f7dfa4" stroke-opacity="0.32" stroke-width="1"/>
+            </svg>
+          </div>
+          <figcaption class="plate-caption">Çizim 0 — Ortak ufuk, sekiz köşeli yıldız ve altı durağın renk şeridi.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- İnteraktif Sergi Haritası -->
+    <section class="route-map" id="harita" aria-label="Sergi haritası">
+      <div class="container">
+        <div class="route-map-head">
+          <h2 class="route-map-title">6 Duraklı Kültür Haritası</h2>
+          <p class="route-map-note" id="haritaDurum">Kazanılan: 0 / 6 rozet · İstediğin durağa tıklayıp keşfet veya oyunu aç.</p>
+        </div>
+        <div class="route-grid">
+          <button type="button" class="route-tile" data-section="degerler" data-open-slide="1" style="--tile-color: var(--c-values); --tile-soft: var(--c-values-soft);">
+            <span class="route-top"><span class="route-num">01</span><span class="route-state" data-map-badge="values">○</span></span>
+            <span class="route-name">Millî ve Manevi Değerler</span>
+            <span class="route-action">Otağ oyununu aç →</span>
+          </button>
+          <button type="button" class="route-tile" data-section="sahsiyetler" data-open-slide="2" style="--tile-color: var(--c-figures); --tile-soft: var(--c-figures-soft);">
+            <span class="route-top"><span class="route-num">02</span><span class="route-state" data-map-badge="figures">○</span></span>
+            <span class="route-name">Önde Gelen Şahsiyetler</span>
+            <span class="route-action">Bilmeceyi çöz →</span>
+          </button>
+          <button type="button" class="route-tile" data-section="eserler" data-open-slide="3" style="--tile-color: var(--c-works); --tile-soft: var(--c-works-soft);">
+            <span class="route-top"><span class="route-num">03</span><span class="route-state" data-map-badge="works">○</span></span>
+            <span class="route-name">Önemli Eserler</span>
+            <span class="route-action">Rafları doldur →</span>
+          </button>
+          <button type="button" class="route-tile" data-section="mutfak" data-open-slide="4" style="--tile-color: var(--c-cuisine); --tile-soft: var(--c-cuisine-soft);">
+            <span class="route-top"><span class="route-num">04</span><span class="route-state" data-map-badge="cuisine">○</span></span>
+            <span class="route-name">Ortak Lezzetler</span>
+            <span class="route-action">Sofrayı kur →</span>
+          </button>
+          <button type="button" class="route-tile" data-section="muzik" data-open-slide="5" style="--tile-color: var(--c-music); --tile-soft: var(--c-music-soft);">
+            <span class="route-top"><span class="route-num">05</span><span class="route-state" data-map-badge="music">○</span></span>
+            <span class="route-name">Müzik Kültürü</span>
+            <span class="route-action">Çalgıları çal →</span>
+          </button>
+          <button type="button" class="route-tile" data-section="gelenekler" data-open-slide="6" style="--tile-color: var(--c-traditions); --tile-soft: var(--c-traditions-soft);">
+            <span class="route-top"><span class="route-num">06</span><span class="route-state" data-map-badge="traditions">○</span></span>
+            <span class="route-name">Gelenek ve Görenekler</span>
+            <span class="route-action">Nevruz ateşini yak →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. BÖLÜM: Millî ve Manevi Değerler -->
+    <section class="chapter" id="degerler" style="--accent: var(--c-values); --accent-soft: var(--c-values-soft);">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-intro">
+            <p class="chapter-kicker">Bölüm 1 · Kızıl Toprak Tonu</p>
+            <h2 class="chapter-title">Türk Dünyasının Millî ve Manevi Değerleri</h2>
+            <p class="chapter-lead drop-cap">
+              Asırlar boyunca farklı iklimlerde yaşayan Türk topluluklarını bir arada tutan en güçlü bağ, ortak ahlak ve yaşam ilkeleridir. Aşağıdaki kartlara dokunarak her değerin gizli bilgi notunu açabilirsin.
+            </p>
+            <div class="chapter-actions">
+              <button type="button" class="btn btn-primary" data-open-slide="1">Bu Bölümün Oyununu Oyna →</button>
+            </div>
+            <blockquote class="chapter-quote">
+              “Tanrı misafiri baş tacıdır; evin bereketi paylaşılan ekmek ve kurulan gönül bağıyla artar.”
+              <span>Türk dünyasının ortak sofra ve konukseverlik anlayışı</span>
+            </blockquote>
+          </div>
+          <figure class="plate-frame">
+            <div class="plate-visual" id="slot-values">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bozkırda otağ çadırı, açık ocak ateşi ve kilim desenlerini gösteren çizim">
+                <defs><linearGradient id="gValSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6b271c"/><stop offset="55%" stop-color="#b44b33"/><stop offset="100%" stop-color="#ecc28e"/></linearGradient></defs>
+                <rect width="800" height="500" fill="url(#gValSky)"/>
+                <circle cx="595" cy="145" r="56" fill="#fae2b4" opacity="0.88"/>
+                <path d="M0 326 Q210 278 415 316 T800 296 L800 500 L0 500 Z" fill="#853120"/>
+                <path d="M0 368 Q260 330 520 366 T800 342 L800 500 L0 500 Z" fill="#592016"/>
+                <g transform="translate(220,165)">
+                  <ellipse cx="180" cy="212" rx="196" ry="18" fill="#3a130d" opacity="0.4"/>
+                  <path d="M18 118 Q180 2 342 118 L342 208 L18 208 Z" fill="#f7efe3"/>
+                  <path d="M18 118 Q180 2 342 118 L342 126 Q180 18 18 126 Z" fill="#a9442e"/>
+                  <path d="M26 142 L334 142 M26 176 L334 176" stroke="#c96f4c" stroke-width="2" opacity="0.55"/>
+                  <path d="M60 120 L100 208 M120 112 L160 208 M200 112 L240 208 M260 120 L300 208 M100 120 L60 208 M160 112 L120 208 M240 112 L200 208 M300 120 L260 208" stroke="#c96f4c" stroke-width="1.2" opacity="0.3"/>
+                  <rect x="18" y="114" width="324" height="10" fill="#8e2c1d"/>
+                  <path d="M132 54 Q180 26 228 54" fill="none" stroke="#8e2c1d" stroke-width="6"/>
+                  <path d="M148 50 L212 50 M162 42 L198 42 M180 34 L180 56" stroke="#f7efe3" stroke-width="2"/>
+                  <path d="M146 208 L146 132 Q180 118 214 132 L214 208 Z" fill="#3a1610"/>
+                  <path d="M153 208 L153 137 Q180 126 207 137 L207 208 Z" fill="#8e2c1d" opacity="0.88"/>
+                  <circle cx="180" cy="172" r="14" fill="none" stroke="#f4d599" stroke-width="2"/>
+                  <path d="M180 158 L180 186 M166 172 L194 172" stroke="#f4d599" stroke-width="1.5"/>
+                </g>
+                <g transform="translate(555,332)">
+                  <ellipse cx="42" cy="54" rx="44" ry="10" fill="#2c0e09" opacity="0.5"/>
+                  <path d="M18 52 L66 44 M20 44 L64 52" stroke="#472017" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M42 46 C22 44 18 20 42 2 C66 20 62 44 42 46 Z" fill="#f5b342"/>
+                  <path d="M42 46 C31 44 30 28 42 15 C54 28 53 44 42 46 Z" fill="#fff0bd"/>
+                </g>
+                <rect x="0" y="438" width="800" height="62" fill="#3e160f"/>
+                <g fill="#d98952" opacity="0.9">
+                  <polygon points="40,450 68,469 40,488 12,469"/><polygon points="120,450 148,469 120,488 92,469"/><polygon points="200,450 228,469 200,488 172,469"/><polygon points="280,450 308,469 280,488 252,469"/><polygon points="360,450 388,469 360,488 332,469"/><polygon points="440,450 468,469 440,488 412,469"/><polygon points="520,450 548,469 520,488 492,469"/><polygon points="600,450 628,469 600,488 572,469"/><polygon points="680,450 708,469 680,488 652,469"/><polygon points="760,450 788,469 760,488 732,469"/>
+                </g>
+                <g fill="#f7efe3"><circle cx="40" cy="469" r="5"/><circle cx="120" cy="469" r="5"/><circle cx="200" cy="469" r="5"/><circle cx="280" cy="469" r="5"/><circle cx="360" cy="469" r="5"/><circle cx="440" cy="469" r="5"/><circle cx="520" cy="469" r="5"/><circle cx="600" cy="469" r="5"/><circle cx="680" cy="469" r="5"/><circle cx="760" cy="469" r="5"/></g>
+              </svg>
+            </div>
+            <figcaption class="plate-caption">Çizim 1 — Otağ, açık ocak ve dokuma kilim şeridi ile ortak yuva simgesi.</figcaption>
+          </figure>
+        </div>
+        <div class="entry-grid-3">
+          <article class="entry-card" tabindex="0">
+            <span class="entry-meta"><span>Değer 1 · Paylaşma</span><span>+ Keşfet</span></span>
+            <h3 class="entry-title">Misafirperverlik</h3>
+            <p class="entry-text">Kapıyı çalan konuğa kim olduğu sorulmadan önce su ve çay ikram edilir; sofra açmak bereketin işaretidir.</p>
+            <p class="entry-secret">Biliyor muydun? Kazakistan ve Kırgızistan'da konuk geldiğinde çayın tazeliğini korumak için piyale yarım doldurulur; dolu kâse “acele git” anlamına gelmesin diye özen gösterilir.</p>
+          </article>
+          <article class="entry-card" tabindex="0">
+            <span class="entry-meta"><span>Değer 2 · Dayanışma</span><span>+ Keşfet</span></span>
+            <h3 class="entry-title">Birlik ve Dayanışma</h3>
+            <p class="entry-text">İmece geleneğiyle hasat, ev yapımı, düğün ve zor zamanlar omuz omuza aşılır.</p>
+            <p class="entry-secret">Biliyor muydun? “Bir elin nesi var, iki elin sesi var” anlayışı Azerbaycan, Özbek ve Kazak atasözlerinde de neredeyse aynı anlamla yaşar.</p>
+          </article>
+          <article class="entry-card" tabindex="0">
+            <span class="entry-meta"><span>Değer 3 · Kuşak Bağı</span><span>+ Keşfet</span></span>
+            <h3 class="entry-title">Aile Bağları</h3>
+            <p class="entry-text">Büyüklere saygı ve küçüklere sevgi, dede ve nineleri de içine alan geniş aile ocağının temelidir.</p>
+            <p class="entry-secret">Biliyor muydun? Pek çok Türk topluluğunda bayram sabahları kahvaltıdan önce en büyüğün eli öpülüp hayır duası alınmadan masaya oturulmaz.</p>
+          </article>
+          <article class="entry-card" tabindex="0">
+            <span class="entry-meta"><span>Değer 4 · Ahlak</span><span>+ Keşfet</span></span>
+            <h3 class="entry-title">Vatan Sevgisi ve Töre</h3>
+            <p class="entry-text">Adalet, dürüstlük, verilen sözü tutma ve yaşanan toprağı koruma bilinci töre kavramında birleşir.</p>
+            <p class="entry-secret">Biliyor muydun? Eski Türk atasözünde “İl gider, töre kalır” denerek yazılı olmayan ahlak kurallarının toplum için ne kadar değerli olduğu vurgulanır.</p>
+          </article>
+          <article class="entry-card is-wide" tabindex="0">
+            <span class="entry-meta"><span>Değer 5 · Hafıza</span><span>+ Keşfet</span></span>
+            <h3 class="entry-title">Ortak Dil İzi</h3>
+            <p class="entry-text">Türkiye Türkçesi, Azerbaycan Türkçesi, Kazakça, Kırgızca, Özbekçe ve Türkmence arasında binlerce ortak kök sözcük vardır: <em>ana, baba, su, ekmek, yürek, güneş, yıldız, yol, dost</em>.</p>
+            <p class="entry-secret">Küçük şifre: Türkiye'de “gün” dediğimize Özbekçe'de “kun”, Kazakça'da “kün”; “su” dediğimize Azerbaycan'da “su”, Kırgızca'da “suu” denir!</p>
+            <p class="entry-sub">Ortak atasözü izi: “Başarı birlikten doğar.”</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BÖLÜM: Önde Gelen Şahsiyetler -->
+    <section class="chapter chapter-alt" id="sahsiyetler" style="--accent: var(--c-figures); --accent-soft: var(--c-figures-soft);">
+      <div class="container">
+        <div class="chapter-head is-reversed">
+          <div class="chapter-intro">
+            <p class="chapter-kicker">Bölüm 2 · Çini Turkuaz Tonu</p>
+            <h2 class="chapter-title">Türk Dünyasının Önde Gelen Şahsiyetleri</h2>
+            <p class="chapter-lead drop-cap">
+              Dil bilimcilerden gönül sultanlarına, hekimlerden mimarlara ve modern romancılara uzanan bu isimler, insanlık kültürünü bilgi ve erdemle zenginleştirmiştir. Herhangi bir karta dokunarak şaşırtıcı bilgisini aç!
+            </p>
+            <div class="chapter-actions">
+              <button type="button" class="btn btn-primary" data-open-slide="2">“Ben Kimim?” Bilmecesini Oyna →</button>
+            </div>
+            <blockquote class="chapter-quote">
+              “İlim bir denizdir; dalabilen inci çıkarır, kıyıdan bakan yalnızca köpüğünü görür.”
+              <span>Bilgi ve hikmet geleneğinin ortak çağrısı</span>
+            </blockquote>
+          </div>
+          <figure class="plate-frame">
+            <div class="plate-visual" id="slot-figures">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Turkuaz çini kubbe kemeri altında açık el yazması kitap, kamış kalem ve gökyüzü gözlem halkalarını gösteren çizim">
+                <defs><linearGradient id="gFigBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b464d"/><stop offset="100%" stop-color="#147a82"/></linearGradient></defs>
+                <rect width="800" height="500" fill="url(#gFigBg)"/>
+                <path d="M120 500 L120 220 Q120 64 400 38 Q680 64 680 220 L680 500 Z" fill="#09383e" stroke="#6fd0d4" stroke-opacity="0.45" stroke-width="2"/>
+                <circle cx="400" cy="215" r="142" fill="none" stroke="#9be2e2" stroke-opacity="0.28" stroke-width="1.5"/>
+                <circle cx="400" cy="215" r="108" fill="none" stroke="#e8c87e" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 5"/>
+                <g transform="translate(400,205)" fill="none" stroke="#e8c87e" stroke-width="1.8" opacity="0.85">
+                  <circle r="76"/><ellipse rx="76" ry="26" transform="rotate(-24)"/><ellipse rx="76" ry="26" transform="rotate(24)"/>
+                  <line x1="-90" y1="0" x2="90" y2="0" stroke-opacity="0.5"/><line x1="0" y1="-90" x2="0" y2="90" stroke-opacity="0.5"/><circle r="5" fill="#e8c87e"/>
+                </g>
+                <g transform="translate(215,315)">
+                  <path d="M0 16 Q92 -10 185 16 L185 130 Q92 104 0 130 Z" fill="#f7efe1" stroke="#c8ad7c" stroke-width="2"/>
+                  <path d="M370 16 Q278 -10 185 16 L185 130 Q278 104 370 130 Z" fill="#efe4d0" stroke="#c8ad7c" stroke-width="2"/>
+                  <path d="M185 16 L185 132" stroke="#8a6c40" stroke-width="2.5"/>
+                  <g stroke="#5a767a" stroke-width="2.4" stroke-linecap="round" opacity="0.65">
+                    <line x1="28" y1="38" x2="152" y2="30"/><line x1="28" y1="58" x2="152" y2="50"/><line x1="28" y1="78" x2="152" y2="70"/><line x1="28" y1="98" x2="124" y2="93"/>
+                    <line x1="216" y1="30" x2="342" y2="38"/><line x1="216" y1="50" x2="342" y2="58"/><line x1="216" y1="70" x2="342" y2="78"/><line x1="216" y1="90" x2="308" y2="96"/>
+                  </g>
+                </g>
+                <g transform="translate(598,282)">
+                  <rect x="0" y="96" width="46" height="44" rx="10" fill="#e8c87e"/><rect x="10" y="84" width="26" height="14" rx="3" fill="#c79e4f"/>
+                  <path d="M22 92 L58 -18 L66 -12 L28 96 Z" fill="#d9b27a"/><path d="M58 -18 L69 -30 L66 -12 Z" fill="#f7efe1"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="plate-caption">Çizim 2 — Turkuaz çini kemer altında gökyüzü halkaları, el yazması ve kamış kalem.</figcaption>
+          </figure>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Şahsiyetleri alanına göre süz">
+          <button type="button" class="filter-btn is-active" data-filter-group="figures" data-filter="all">Tümü (9)</button>
+          <button type="button" class="filter-btn" data-filter-group="figures" data-filter="dil">Dil ve Edebiyat</button>
+          <button type="button" class="filter-btn" data-filter-group="figures" data-filter="bilim">Bilim ve Düşünce</button>
+          <button type="button" class="filter-btn" data-filter-group="figures" data-filter="gonul">Gönül ve Sanat</button>
+        </div>
+
+        <div class="entry-grid-3">
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="dil"><span class="entry-meta"><span>Dil Bilimci · 11. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Kaşgarlı Mahmud</h3><p class="entry-text">Türkçenin ilk kapsamlı sözlüğü olan <em>Divânu Lugâti't-Türk</em>'ü yazarak Türk lehçelerini ve ilk Türk dünyası haritasını kaydetti.</p><p class="entry-secret">Eserde tam 7.500'den fazla Türkçe sözcük ve yüzlerce eski atasözü yer alır!</p></article>
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="gonul"><span class="entry-meta"><span>Gönül Sultanı · 12. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Hoca Ahmet Yesevi</h3><p class="entry-text">Sade Türkçeyle yazdığı hikmetleriyle Anadolu ve Orta Asya'da sevgi, hoşgörü ve ahlakı yaydı.</p><p class="entry-secret">Hikmet adlı şiirleri elden ele dolaşarak Anadolu'nun kültür dilinin oluşmasına öncülük etti.</p></article>
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="gonul"><span class="entry-meta"><span>Şair ve Düşünür · 13.–14. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Yunus Emre</h3><p class="entry-text">“Yaratılanı severiz, yaratandan ötürü” sözüyle insan sevgisini ve duru Türkçeyi şiirin zirvesine taşıdı.</p><p class="entry-secret">700 yıl önce söylediği şiirler bugün bile ilkokul çocukları tarafından ezberlenecek kadar anlaşılır!</p></article>
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="dil"><span class="entry-meta"><span>Şair · 15. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Ali Şir Nevai</h3><p class="entry-text">Çağatay Türkçesini büyük bir sanat dili yaptı; <em>Muhâkemetü'l-Lugateyn</em>'de Türkçenin gücünü savundu.</p><p class="entry-secret">Şairliğinin yanında köprüler, hastaneler ve kütüphaneler yaptıran örnek bir devlet adamıydı.</p></article>
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="bilim"><span class="entry-meta"><span>Bilgin · 9.–10. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Farabi</h3><p class="entry-text">Felsefe, mantık, gökbilim ve müzik üzerine yazdığı eserlerle “İkinci Öğretmen” olarak anıldı.</p><p class="entry-secret">Müzik üzerine yazdığı <em>Kitâbü'l-Mûsîkâ</em> ile ses fiziğini inceleyen ilk büyük bilginlerdendir.</p></article>
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="bilim"><span class="entry-meta"><span>Hekim · 10.–11. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">İbn Sina</h3><p class="entry-text"><em>El-Kânûn fi't-Tıb</em> adlı başyapıtı yüzyıllarca hem Doğu'da hem Avrupa'da temel tıp kitabı olarak okutuldu.</p><p class="entry-secret">Çocukluktan itibaren kitapları öylesine merakla okudu ki henüz 18 yaşındayken dönemin en büyük bilginleriyle yarıştı!</p></article>
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="bilim"><span class="entry-meta"><span>Gökbilimci · 10.–11. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Biruni</h3><p class="entry-text">Dünya'nın yarıçapını şaşırtıcı bir doğrulukla hesapladı; matematik ve coğrafyada özgün ölçümler yaptı.</p><p class="entry-secret">Dağ yüksekliği ve ufuk açısı yöntemini kullanarak modern ölçümlere çok yakın sonuç buldu!</p></article>
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="gonul"><span class="entry-meta"><span>Başmimar · 16. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Mimar Sinan</h3><p class="entry-text">Cami, köprü, kervansaray ve su kemerleriyle mühendisliği estetikle buluşturdu.</p><p class="entry-secret">Selimiye'yi 80'li yaşlarında tamamladı ve bu eseri kendi “ustalık eserim” olarak adlandırdı!</p></article>
+          <article class="entry-card" tabindex="0" data-group="figures" data-cat="dil"><span class="entry-meta"><span>Yazar · 20. yüzyıl</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Cengiz Aytmatov</h3><p class="entry-text">Kırgız bozkırlarının efsanelerini modern insanın vicdanıyla buluşturarak evrensel romanlar yazdı.</p><p class="entry-secret">Kitapları 170'ten fazla dile çevrilerek bütün dünyada milyonlarca okura ulaştı!</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BÖLÜM: Önemli Eserler -->
+    <section class="chapter" id="eserler" style="--accent: var(--c-works); --accent-soft: var(--c-works-soft);">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-intro">
+            <p class="chapter-kicker">Bölüm 3 · Safran Altını Tonu</p>
+            <h2 class="chapter-title">Türk Dünyasındaki Önemli Eserler</h2>
+            <p class="chapter-lead drop-cap">
+              Taşa kazınmış yazıtlar, hafızalarda dolaşan destanlar ve gökyüzüne uzanan taş kubbeler Türk dünyasının ortak belleğini günümüze taşır.
+            </p>
+            <div class="chapter-actions">
+              <button type="button" class="btn btn-primary" data-open-slide="3">Söz mü, Taş mı? Oyna →</button>
+            </div>
+            <blockquote class="chapter-quote">
+              “Üstte mavi gök, altta yağız yer yaratıldığında, ikisi arasında insanoğlu kılınmış.”
+              <span>Orhun Yazıtları'ndan</span>
+            </blockquote>
+          </div>
+          <figure class="plate-frame">
+            <div class="plate-visual" id="slot-works">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orhun yazıt taşı, kubbeli mimari siluetler ve Mostar köprü kemerini gösteren altın tonlu çizim">
+                <defs><linearGradient id="gWorkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d3511"/><stop offset="56%" stop-color="#a5731a"/><stop offset="100%" stop-color="#f2d68d"/></linearGradient></defs>
+                <rect width="800" height="500" fill="url(#gWorkSky)"/>
+                <circle cx="400" cy="182" r="95" fill="#fae6ad" opacity="0.5"/>
+                <g fill="#5b3e12">
+                  <rect x="64" y="210" width="160" height="162"/><path d="M98 372 L98 278 Q144 232 190 278 L190 372 Z" fill="#f2d68d" opacity="0.35"/>
+                  <rect x="44" y="182" width="22" height="190"/><rect x="224" y="182" width="22" height="190"/>
+                  <path d="M44 182 L55 154 L66 182 Z M224 182 L235 154 L246 182 Z"/>
+                  <path d="M312 246 Q400 132 488 246 Z"/><rect x="292" y="246" width="216" height="126"/>
+                  <rect x="272" y="130" width="14" height="242"/><rect x="514" y="130" width="14" height="242"/>
+                  <path d="M272 130 L279 94 L286 130 Z M514 130 L521 94 L528 130 Z"/><rect x="398" y="156" width="4" height="32"/><circle cx="400" cy="152" r="5"/>
+                </g>
+                <g transform="translate(592,158)">
+                  <path d="M18 214 L24 38 Q70 -6 116 38 L122 214 Z" fill="#3b280c"/>
+                  <path d="M32 204 L36 48 Q70 14 104 48 L108 204 Z" fill="#5e4014"/>
+                  <g stroke="#f2d68d" stroke-width="2.4" stroke-linecap="round" opacity="0.82"><path d="M52 72 L52 178 M70 60 L70 178 M88 72 L88 178"/><path d="M46 92 L58 84 M64 104 L76 96 M82 94 L94 106 M46 132 L58 142 M64 148 L76 138 M82 152 L94 142"/></g>
+                </g>
+                <rect x="0" y="372" width="800" height="128" fill="#2e210e"/>
+                <path d="M168 446 Q400 326 632 446 L632 468 Q400 364 168 468 Z" fill="#d9b25f"/>
+                <path d="M168 446 L230 398 L570 398 L632 446" fill="none" stroke="#f6dfa0" stroke-width="2"/>
+                <g stroke="#f2d68d" stroke-opacity="0.26" stroke-width="1.5"><line x1="250" y1="455" x2="550" y2="455"/><line x1="305" y1="472" x2="495" y2="472"/><line x1="345" y1="487" x2="455" y2="487"/></g>
+              </svg>
+            </div>
+            <figcaption class="plate-caption">Çizim 3 — Semerkant eyvanı, Selimiye kubbesi, Orhun taşı ve Mostar kemeri.</figcaption>
+          </figure>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Eserleri türüne göre süz">
+          <button type="button" class="filter-btn is-active" data-filter-group="works" data-filter="all">Tümü (8)</button>
+          <button type="button" class="filter-btn" data-filter-group="works" data-filter="sozlu">Yazılı ve Sözlü (4)</button>
+          <button type="button" class="filter-btn" data-filter-group="mimari">Mimari Şaheserler (4)</button>
+        </div>
+        <div class="entry-grid-2">
+          <article class="entry-card" tabindex="0" data-group="works" data-cat="sozlu"><span class="entry-meta"><span>Yazılı · 8. yüzyıl · Moğolistan</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Orhun Yazıtları</h3><p class="entry-text">Türk tarihinin ve edebiyatının bilinen en eski yazılı belgelerindendir; devlet yönetimi, birlik ve özgürlük öğütleri taşır.</p><p class="entry-secret">Bu taşların üç yüzü eski Türk alfabesiyle, bir yüzü Çince yazılmıştır; 1893'te çözüldüğünde bütün dünya hayran kaldı!</p></article>
+          <article class="entry-card" tabindex="0" data-group="works" data-cat="sozlu"><span class="entry-meta"><span>Yazılı · 1069 · Balasagun</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Kutadgu Bilig</h3><p class="entry-text">Yusuf Has Hacib'in “mutluluk veren bilgi” anlamına gelen eseri; adalet, akıl ve kanaat öğütleri verir.</p><p class="entry-secret">Kitaptaki dört karakter aslında dört kavramı temsil eder: Adalet, mutluluk, akıl ve kanaat!</p></article>
+          <article class="entry-card" tabindex="0" data-group="works" data-cat="sozlu"><span class="entry-meta"><span>Sözlü ve Yazılı Miras</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Dede Korkut Hikâyeleri</h3><p class="entry-text">Oğuzların yaşam biçimini, yiğitliğini, aile sevgisini ve bilgeliğini on iki destansı hikâyede toplar.</p><p class="entry-secret">Her hikâyenin sonunda bilge Dede Korkut kopuzuyla gelip güzel öğütler ve dualar eder.</p></article>
+          <article class="entry-card" tabindex="0" data-group="works" data-cat="sozlu"><span class="entry-meta"><span>Sözlü Başyapıt · Kırgızistan</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Manas Destanı</h3><p class="entry-text">Dünyanın en uzun destanlarından biri olup Kırgız halkının birlik ve özgürlük mücadelesini anlatır.</p><p class="entry-secret">Manasçı adı verilen anlatıcılar yüz binlerce dizeyi ezberden, hiçbir kitaba bakmadan okuyabilir!</p></article>
+          <article class="entry-card" tabindex="0" data-group="works" data-cat="mimari"><span class="entry-meta"><span>Mimari · Semerkant, Özbekistan</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Registan Meydanı</h3><p class="entry-text">Uluğ Bey, Şirdar ve Tillakari medreselerinin çevirdiği meydan, turkuaz ve altın çinileriyle göz kamaştırır.</p><p class="entry-secret">İçindeki Tillakari Medresesi “altın kaplı” anlamına gelir; kubbesi içten gerçek altın varaklarla süslenmiştir.</p></article>
+          <article class="entry-card" tabindex="0" data-group="works" data-cat="mimari"><span class="entry-meta"><span>Mimari · Türkistan, Kazakistan</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Hoca Ahmet Yesevi Türbesi</h3><p class="entry-text">14. yüzyıl sonunda inşa edilen büyük yapı, sırlı tuğla desenleri ve geniş kubbesiyle öne çıkar.</p><p class="entry-secret">İçinde iki ton ağırlığında dev bir bronz kazan (Taykazan) yer alır ve birlik sembolü kabul edilir.</p></article>
+          <article class="entry-card" tabindex="0" data-group="works" data-cat="mimari"><span class="entry-meta"><span>Mimari · Edirne, Türkiye</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Selimiye Camii</h3><p class="entry-text">Mimar Sinan'ın “ustalık eserim” dediği başyapıt; sekiz ayak üzerine oturan kubbesi ve dört minaresiyle ünlüdür.</p><p class="entry-secret">Minarelerinin her birinde birbirini görmeden yukarı çıkılan üç ayrı merdiven vardır!</p></article>
+          <article class="entry-card" tabindex="0" data-group="works" data-cat="mimari"><span class="entry-meta"><span>Mimari · Mostar, Bosna-Hersek</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Mostar Köprüsü</h3><p class="entry-text">Neretva Nehri üzerinde tek kemerle yükselen köprü, 1566'da Mimar Hayreddin tarafından yapılmıştır.</p><p class="entry-secret">Yüzyıllardır farklı kültürleri ve nehrin iki yakasını tek zarif yayla birbirine bağlar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BÖLÜM: Türk Mutfağının Ortak Lezzetleri -->
+    <section class="chapter chapter-alt" id="mutfak" style="--accent: var(--c-cuisine); --accent-soft: var(--c-cuisine-soft);">
+      <div class="container">
+        <div class="chapter-head is-reversed">
+          <div class="chapter-intro">
+            <p class="chapter-kicker">Bölüm 4 · Lapis Mavisi Tonu</p>
+            <h2 class="chapter-title">Türk Mutfağının Ortak Lezzetleri</h2>
+            <p class="chapter-lead drop-cap">
+              Bozkırdan yerleşik şehirlere uzanan mutfak geleneği, sıcak çayı, buharda pişen pilavı ve paylaşılan sofraları kültürün kalbine yerleştirir.
+            </p>
+            <div class="chapter-actions">
+              <button type="button" class="btn btn-primary" data-open-slide="4">Ortak Sofrayı Kur →</button>
+            </div>
+            <blockquote class="chapter-quote">
+              “Aşın iyisi paylaşılanı, çayın güzeli sıcak sohbetle içilenidir.”
+              <span>Ortak sofra kültürünün temel anlayışı</span>
+            </blockquote>
+          </div>
+          <figure class="plate-frame">
+            <div class="plate-visual" id="slot-cuisine">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lapis mavisi çini zemin üzerinde çaydanlık, piyale kaseleri, mantı, pilav ve lavaş sofrasını gösteren çizim">
+                <defs><linearGradient id="gCuiBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#132e59"/><stop offset="100%" stop-color="#1f4c8f"/></linearGradient></defs>
+                <rect width="800" height="500" fill="url(#gCuiBg)"/>
+                <g fill="none" stroke="#a6c4f0" stroke-opacity="0.22" stroke-width="1.5"><circle cx="88" cy="88" r="54"/><circle cx="712" cy="88" r="54"/><circle cx="88" cy="412" r="54"/><circle cx="712" cy="412" r="54"/></g>
+                <ellipse cx="400" cy="272" rx="284" ry="158" fill="#0f2447" stroke="#d9b468" stroke-width="4"/>
+                <ellipse cx="400" cy="268" rx="262" ry="140" fill="#f7f3ea" stroke="#2c5ba1" stroke-width="2" stroke-dasharray="10 6"/>
+                <g transform="translate(232,175)"><ellipse cx="86" cy="52" rx="84" ry="52" fill="#1d4c91"/><ellipse cx="86" cy="48" rx="70" ry="41" fill="#e5b864"/><g fill="#a34922"><ellipse cx="58" cy="42" rx="10" ry="4"/><ellipse cx="108" cy="52" rx="9" ry="4"/><ellipse cx="84" cy="34" rx="11" ry="4"/><ellipse cx="72" cy="60" rx="9" ry="3.5"/></g><g fill="#f2d68a"><circle cx="66" cy="48" r="3"/><circle cx="96" cy="41" r="3"/><circle cx="118" cy="44" r="3"/><circle cx="52" cy="56" r="2.5"/></g></g>
+                <g transform="translate(414,205)"><ellipse cx="76" cy="48" rx="72" ry="46" fill="#2357a3"/><ellipse cx="76" cy="45" rx="60" ry="36" fill="#fcfaf5"/><g fill="#ebd7b2" stroke="#c8ad7c" stroke-width="1"><circle cx="52" cy="38" r="10"/><circle cx="76" cy="32" r="10"/><circle cx="100" cy="38" r="10"/><circle cx="62" cy="54" r="10"/><circle cx="88" cy="54" r="10"/></g><g fill="#a9442e" opacity="0.85"><circle cx="52" cy="38" r="2.5"/><circle cx="76" cy="32" r="2.5"/><circle cx="100" cy="38" r="2.5"/><circle cx="62" cy="54" r="2.5"/><circle cx="88" cy="54" r="2.5"/></g></g>
+                <g transform="translate(278,288)"><ellipse cx="52" cy="48" rx="34" ry="26" fill="#1b4685"/><path d="M24 38 Q4 26 14 50" fill="none" stroke="#1b4685" stroke-width="7" stroke-linecap="round"/><path d="M80 42 Q106 38 96 18" fill="none" stroke="#d9b468" stroke-width="6" stroke-linecap="round"/><ellipse cx="52" cy="24" rx="18" ry="6" fill="#d9b468"/><circle cx="52" cy="14" r="5" fill="#d9b468"/><path d="M98 10 Q106 -4 96 -16 M108 6 Q116 -8 106 -20" fill="none" stroke="#a6c4f0" stroke-width="2" stroke-linecap="round" opacity="0.7"/><g transform="translate(120,24)"><path d="M0 16 Q24 52 48 16 Z" fill="#1d4c91"/><ellipse cx="24" cy="16" rx="24" ry="8" fill="#8b331d"/></g><g transform="translate(182,36)"><path d="M0 14 Q20 44 40 14 Z" fill="#2357a3"/><ellipse cx="20" cy="14" rx="20" ry="7" fill="#9c4223"/></g></g>
+                <g transform="translate(178,292)"><ellipse cx="40" cy="28" rx="38" ry="24" fill="#dfba7c" stroke="#b68740" stroke-width="1.5"/><ellipse cx="40" cy="20" rx="34" ry="20" fill="#ecd09a" stroke="#b68740" stroke-width="1.2"/><circle cx="28" cy="18" r="2.2" fill="#b68740"/><circle cx="48" cy="24" r="2.5" fill="#b68740"/><circle cx="42" cy="12" r="1.8" fill="#b68740"/></g>
+              </svg>
+            </div>
+            <figcaption class="plate-caption">Çizim 4 — Lapis mavisi zeminli sinide Özbek pilavı, mantı, çay demliği, piyale ve lavaş.</figcaption>
+          </figure>
+        </div>
+        <div class="entry-grid-3">
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Hamur İşi</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Mantı</h3><p class="entry-text">Anadolu'da küçük bohçalarla yoğurtlu, Orta Asya'da buharda pişirilerek servis edilen ortak bir lezzettir.</p><p class="entry-secret">Kayseri geleneğinde bir yemek kaşığına 40 küçük mantı sığdırmak ustalık göstergesi sayılır!</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Ana Yemek</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Özbek Pilavı</h3><p class="entry-text">Pirinç, havuç, soğan ve etin döküm kazanda ağır ağır demlenmesiyle hazırlanır.</p><p class="entry-secret">Düğünlerde yüzlerce kişilik dev kazanlarda pişirilen Özbek pilavı UNESCO kültür mirası listesinde yer alır.</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Ekmek Kültürü</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Tandır ve Lavaş</h3><p class="entry-text">Tandır duvarlarına yapıştırılarak pişirilen ince ekmekler Türk dünyasının ortak ekmeğidir.</p><p class="entry-secret">Tandır ekmeğine bazı Türk bölgelerinde kutsal bereket simgesi gözüyle bakılır ve yere düşerse öpüp yüksek yere konur.</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>İkram Kültürü</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Çay ve Piyale</h3><p class="entry-text">Türkiye ve Azerbaycan'da ince belli bardakta, Orta Asya'da mavi-beyaz desenli piyale kâsesinde sunulur.</p><p class="entry-secret">İnce belli bardağın şekli hem çayın ısısını dengeler hem de güzel rengini gösterir.</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Bozkır Mirası</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Yoğurt ve Ayran</h3><p class="entry-text">Sütün mayalanmasıyla yapılan yoğurt, ayran ve kurut bozkırdan dünyaya armağan edilen lezzetlerdir.</p><p class="entry-secret">“Yoğurt” sözcüğü birçok yabancı dile doğrudan Türkçeden geçmiştir!</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Bayram Sofrası</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Bayram Tatlıları</h3><p class="entry-text">Baklava, şekerbura, şekerpare, lokma, helva ve çak-çak bayramlarda ağızları tatlandırır.</p><p class="entry-secret">Azerbaycan'da şekerbura tatlısının kenarına minik kıvrımlı desenler tek tek el cımbızıyla işlenir!</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BÖLÜM: Müzik Kültürü -->
+    <section class="chapter" id="muzik" style="--accent: var(--c-music); --accent-soft: var(--c-music-soft);">
+      <div class="container">
+        <div class="chapter-head">
+          <div class="chapter-intro">
+            <p class="chapter-kicker">Bölüm 5 · Yeşim Yeşili Tonu</p>
+            <h2 class="chapter-title">Türk Dünyasına Özgü Müzik Kültürü</h2>
+            <p class="chapter-lead drop-cap">
+              Bozkırın rüzgârından ilham alan telli, yaylı, nefesli ve vurmalı çalgılar sevinç, özlem ve kahramanlık duygularını taşır. Oyun modunda her çalgıya dokunarak gerçek sesini dinleyebilirsin!
+            </p>
+            <div class="chapter-actions">
+              <button type="button" class="btn btn-primary" data-open-slide="5">Çalgılara Dokun ve Çal →</button>
+            </div>
+            <blockquote class="chapter-quote">
+              “Söz uçar, nağme kalır; bir telin titreşimi bin yıllık hasreti bir anda yakın kılar.”
+              <span>Ozanlık ve âşıklık geleneğinin ruhu</span>
+            </blockquote>
+          </div>
+          <figure class="plate-frame">
+            <div class="plate-visual" id="slot-music">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Türk dünyasına özgü altı çalgıyı ayrı bölmelerde ve etiketleriyle gösteren çizim: Kopuz, Bağlama, Dombra, Tar ve Kamança, Ney, Def">
+                <defs><linearGradient id="gMusBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#113b29"/><stop offset="100%" stop-color="#1d5b40"/></linearGradient></defs>
+                <rect width="800" height="500" fill="url(#gMusBg)"/>
+                <!-- 1. Kopuz -->
+                <g class="inst-svg-tile" data-inst-card="kopuz" transform="translate(26,24)">
+                  <rect class="tile-bg" width="234" height="214" rx="14" fill="#174d35" stroke="#539e7a" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <g transform="translate(117,96)">
+                    <path d="M-2 -68 C14 -68 20 -58 14 -48 L4 -44 L4 6 L-4 6 L-4 -50 Z" fill="#cfa265"/>
+                    <ellipse cx="0" cy="36" rx="34" ry="44" fill="#8f4c1e" stroke="#e9c88a" stroke-width="2.5"/>
+                    <path d="M-24 22 Q0 8 24 22 L20 62 Q0 76 -20 62 Z" fill="#e5c185"/>
+                    <rect x="-12" y="42" width="24" height="5" rx="2" fill="#4f290e"/>
+                    <line x1="-5" y1="-52" x2="-5" y2="42" stroke="#fbf3df" stroke-width="1.2"/>
+                    <line x1="0" y1="-52" x2="0" y2="42" stroke="#fbf3df" stroke-width="1.2"/>
+                    <line x1="5" y1="-52" x2="5" y2="42" stroke="#fbf3df" stroke-width="1.2"/>
+                    <circle cx="-11" cy="-54" r="3" fill="#4f290e"/><circle cx="11" cy="-54" r="3" fill="#4f290e"/>
+                  </g>
+                  <text x="117" y="196" text-anchor="middle" fill="#f7f1e3" font-family="Georgia, serif" font-size="18" font-weight="600">Kopuz</text>
+                </g>
+                <!-- 2. Bağlama -->
+                <g class="inst-svg-tile" data-inst-card="baglama" transform="translate(283,24)">
+                  <rect class="tile-bg" width="234" height="214" rx="14" fill="#174d35" stroke="#539e7a" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <g transform="translate(117,96) rotate(24)">
+                    <rect x="-4" y="-86" width="8" height="96" rx="2" fill="#d9b27a"/>
+                    <g fill="#4f290e"><rect x="-12" y="-80" width="9" height="3.5"/><rect x="3" y="-73" width="9" height="3.5"/><rect x="-12" y="-66" width="9" height="3.5"/><rect x="3" y="-59" width="9" height="3.5"/></g>
+                    <path d="M0 -4 C-32 10 -34 62 0 74 C34 62 32 10 0 -4 Z" fill="#b4692c" stroke="#edd09a" stroke-width="2.2"/>
+                    <path d="M0 4 C-22 14 -24 54 0 64 C24 54 22 14 0 4 Z" fill="#ecd09a"/>
+                    <rect x="-9" y="42" width="18" height="4" rx="1" fill="#4f290e"/>
+                    <line x1="-2.5" y1="-82" x2="-2.5" y2="44" stroke="#fbf3df" stroke-width="1"/>
+                    <line x1="0" y1="-82" x2="0" y2="44" stroke="#fbf3df" stroke-width="1"/>
+                    <line x1="2.5" y1="-82" x2="2.5" y2="44" stroke="#fbf3df" stroke-width="1"/>
+                  </g>
+                  <text x="117" y="196" text-anchor="middle" fill="#f7f1e3" font-family="Georgia, serif" font-size="18" font-weight="600">Bağlama</text>
+                </g>
+                <!-- 3. Dombra -->
+                <g class="inst-svg-tile" data-inst-card="dombra" transform="translate(540,24)">
+                  <rect class="tile-bg" width="234" height="214" rx="14" fill="#174d35" stroke="#539e7a" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <g transform="translate(117,96) rotate(-20)">
+                    <rect x="-3.5" y="-82" width="7" height="88" rx="2" fill="#d3a364"/>
+                    <rect x="-11" y="-76" width="8" height="3.5" fill="#4a260c"/><rect x="3" y="-70" width="8" height="3.5" fill="#4a260c"/>
+                    <polygon points="0,-4 -30,42 -18,70 18,70 30,42" fill="#9c5522" stroke="#ecd09a" stroke-width="2.2" stroke-linejoin="round"/>
+                    <circle cx="0" cy="36" r="6" fill="#3a1c0a"/>
+                    <rect x="-8" y="52" width="16" height="4" rx="1" fill="#4a260c"/>
+                    <line x1="-1.8" y1="-78" x2="-1.8" y2="54" stroke="#ffffff" stroke-width="1.2"/>
+                    <line x1="1.8" y1="-78" x2="1.8" y2="54" stroke="#ffffff" stroke-width="1.2"/>
+                  </g>
+                  <text x="117" y="196" text-anchor="middle" fill="#f7f1e3" font-family="Georgia, serif" font-size="18" font-weight="600">Dombra</text>
+                </g>
+                <!-- 4. Tar / Kamança -->
+                <g class="inst-svg-tile" data-inst-card="tar" transform="translate(26,260)">
+                  <rect class="tile-bg" width="234" height="214" rx="14" fill="#174d35" stroke="#539e7a" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <g transform="translate(110,96) rotate(12)">
+                    <rect x="-4" y="-80" width="8" height="78" rx="2" fill="#cfa265"/>
+                    <circle cx="0" cy="14" r="24" fill="#a85e24" stroke="#f0d399" stroke-width="2"/>
+                    <circle cx="0" cy="48" r="28" fill="#a85e24" stroke="#f0d399" stroke-width="2"/>
+                    <circle cx="0" cy="14" r="17" fill="#f4e6cb"/>
+                    <circle cx="0" cy="48" r="20" fill="#f4e6cb"/>
+                    <line x1="-2" y1="-76" x2="-2" y2="54" stroke="#5b3416" stroke-width="1"/>
+                    <line x1="2" y1="-76" x2="2" y2="54" stroke="#5b3416" stroke-width="1"/>
+                  </g>
+                  <line x1="158" y1="30" x2="180" y2="152" stroke="#f2dfb6" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="158" y1="34" x2="178" y2="148" stroke="#8a6234" stroke-width="1.2"/>
+                  <text x="117" y="196" text-anchor="middle" fill="#f7f1e3" font-family="Georgia, serif" font-size="18" font-weight="600">Tar / Kamança</text>
+                </g>
+                <!-- 5. Ney -->
+                <g class="inst-svg-tile" data-inst-card="ney" transform="translate(283,260)">
+                  <rect class="tile-bg" width="234" height="214" rx="14" fill="#174d35" stroke="#539e7a" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <g transform="translate(117,90) rotate(-30)">
+                    <rect x="-8" y="-82" width="16" height="164" rx="6" fill="#e6c478" stroke="#8f6326" stroke-width="1.5"/>
+                    <rect x="-8" y="-82" width="16" height="14" rx="4" fill="#6d471d"/>
+                    <line x1="-8" y1="-44" x2="8" y2="-44" stroke="#a67a35" stroke-width="2"/>
+                    <line x1="-8" y1="6" x2="8" y2="6" stroke="#a67a35" stroke-width="2"/>
+                    <line x1="-8" y1="54" x2="8" y2="54" stroke="#a67a35" stroke-width="2"/>
+                    <g fill="#3b260c"><circle cx="0" cy="-24" r="3.4"/><circle cx="0" cy="-8" r="3.4"/><circle cx="0" cy="20" r="3.4"/><circle cx="0" cy="36" r="3.4"/><circle cx="0" cy="66" r="3.4"/></g>
+                  </g>
+                  <text x="117" y="196" text-anchor="middle" fill="#f7f1e3" font-family="Georgia, serif" font-size="18" font-weight="600">Ney</text>
+                </g>
+                <!-- 6. Def -->
+                <g class="inst-svg-tile" data-inst-card="def" transform="translate(540,260)">
+                  <rect class="tile-bg" width="234" height="214" rx="14" fill="#174d35" stroke="#539e7a" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <g transform="translate(117,92)">
+                    <circle r="60" fill="#efe2c6" stroke="#c8903e" stroke-width="11"/>
+                    <circle r="48" fill="none" stroke="#b57d2c" stroke-width="1.6" stroke-dasharray="6 4"/>
+                    <g fill="#f7d57c" stroke="#8a5a18" stroke-width="1">
+                      <circle cx="0" cy="-60" r="6"/><circle cx="0" cy="60" r="6"/><circle cx="-60" cy="0" r="6"/><circle cx="60" cy="0" r="6"/>
+                      <circle cx="-42" cy="-42" r="6"/><circle cx="42" cy="-42" r="6"/><circle cx="-42" cy="42" r="6"/><circle cx="42" cy="42" r="6"/>
+                    </g>
+                  </g>
+                  <text x="117" y="196" text-anchor="middle" fill="#f7f1e3" font-family="Georgia, serif" font-size="18" font-weight="600">Def</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="plate-caption">Çizim 5 — Etiketli altı Türk dünyası çalgısı: Kopuz, Bağlama, Dombra, Tar / Kamança, Ney ve Def.</figcaption>
+          </figure>
+        </div>
+        <div class="entry-grid-2">
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Telli ve Tezeneli</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Kopuz ve Bağlama</h3><p class="entry-text">Eski Türk destanlarının sazı kopuz zamanla bağlamaya evrilmiş, halk ozanlarının sesi olmuştur.</p><p class="entry-secret">Bağlama halk arasında duyguların tercümanı olarak “saz” adıyla da anılır; telli gövdesiyle şiire eşlik eder.</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>İki Telli Bozkır Sesleri</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Dombra, Komuz ve Dutâr</h3><p class="entry-text">Kazakistan'da dombra, Kırgızistan'da komuz, Özbekistan ve Türkmenistan'da dutâr bozkırın doğasını yansıtır.</p><p class="entry-secret">Kazakistan'da her yıl Temmuz ayının ilk pazar günü “Ulusal Dombra Günü” olarak kutlanır!</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Yaylı, Telli ve Nefesli</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Tar, Kamança ve Ney</h3><p class="entry-text">Azerbaycan ve Kafkasya makamında tar ile kamança, huzur veren dingin tınıda ise ney öne çıkar.</p><p class="entry-secret">Kamançanın küçük gövdesinin altındaki metal çubuk diz üzerinde çevrilerek her tele ayrı açı verilir.</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Ritim ve Eşlik</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Def</h3><p class="entry-text">Kasnağına gerilmiş derisi ve kenarındaki halkalarıyla düğünlerin ve halk oyunlarının temel ritim taşıyıcısıdır.</p><p class="entry-secret">Kenarındaki küçük metal halkalar çalarken ince bir zilli şıngırtı katar.</p></article>
+        </div>
+        <div class="note-strip">
+          <strong>UNESCO Ozanlık ve Âşıklık Geleneği</strong>
+          <span>Sözün, müziğin ve doğaçlamanın birleştiği âşıklık geleneği, UNESCO Somut Olmayan Kültürel Miras listesinde yer alır ve Dede Korkut'tan Aşık Veysel'e uzanır.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BÖLÜM: Gelenek ve Görenekler -->
+    <section class="chapter chapter-alt" id="gelenekler" style="--accent: var(--c-traditions); --accent-soft: var(--c-traditions-soft);">
+      <div class="container">
+        <div class="chapter-head is-reversed">
+          <div class="chapter-intro">
+            <p class="chapter-kicker">Bölüm 6 · Gece Çiviti Tonu · Özel Nevruz Vurgusu</p>
+            <h2 class="chapter-title">Türk Dünyasının Ortak Gelenek ve Görenekleri</h2>
+            <p class="chapter-lead drop-cap">
+              Doğa uyanışından ad verme törenlerine, düğün alaylarından meydan oyunlarına kadar uzanan gelenekler toplumsal neşeyi canlı tutar.
+            </p>
+            <div class="chapter-actions">
+              <button type="button" class="btn btn-primary" data-open-slide="6">Nevruz Şenliğini Canlandır →</button>
+            </div>
+            <blockquote class="chapter-quote">
+              “Baharın gelişi yalnızca toprağın değil, gönüllerin de tazelenme mevsimidir.”
+              <span>Nevruz ve Hıdırellez geleneği</span>
+            </blockquote>
+          </div>
+          <figure class="plate-frame">
+            <div class="plate-visual" id="slot-traditions">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Çivit indigo bahar gecesinde yanan Nevruz ateşi, kırmızı kurdeleli semeni buğdayı ve boyalı bahar yumurtalarını gösteren çizim">
+                <defs>
+                  <linearGradient id="gTraSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f1c4d"/><stop offset="56%" stop-color="#3e3885"/><stop offset="100%" stop-color="#a86475"/></linearGradient>
+                  <radialGradient id="gFireGlow" cx="50%" cy="62%" r="48%"><stop offset="0%" stop-color="#ffce6b" stop-opacity="0.72"/><stop offset="100%" stop-color="#ff8c3b" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#gTraSky)"/>
+                <ellipse cx="400" cy="316" rx="220" ry="155" fill="url(#gFireGlow)"/>
+                <g fill="#f9e6a8" opacity="0.85"><circle cx="120" cy="86" r="2.2"/><circle cx="195" cy="54" r="1.8"/><circle cx="292" cy="96" r="2.4"/><circle cx="512" cy="78" r="2.2"/><circle cx="628" cy="58" r="1.9"/><circle cx="696" cy="116" r="2.4"/><circle cx="96" cy="166" r="1.6"/><circle cx="718" cy="188" r="1.8"/></g>
+                <path d="M0 374 Q200 330 400 356 T800 344 L800 500 L0 500 Z" fill="#211e52"/>
+                <path d="M0 404 Q250 374 520 398 T800 384 L800 500 L0 500 Z" fill="#17143b"/>
+                <g transform="translate(332,202)"><path d="M24 188 L112 168 M26 168 L110 188" stroke="#47281a" stroke-width="14" stroke-linecap="round"/><path d="M68 182 C12 172 8 100 68 18 C128 100 124 172 68 182 Z" fill="#e65c2e"/><path d="M68 182 C28 172 28 118 68 58 C108 118 108 172 68 182 Z" fill="#f7a936"/><path d="M68 182 C44 176 44 140 68 104 C92 140 92 176 68 182 Z" fill="#fff0b5"/></g>
+                <g fill="#ffd77a"><circle cx="384" cy="168" r="3"/><circle cx="426" cy="148" r="2.5"/><circle cx="358" cy="196" r="2.2"/><circle cx="442" cy="188" r="2.8"/></g>
+                <g transform="translate(106,294)"><g stroke="#50b878" stroke-width="4" stroke-linecap="round"><path d="M36 96 Q24 52 14 26"/><path d="M46 96 Q40 42 36 10"/><path d="M56 96 Q56 44 58 8"/><path d="M66 96 Q70 46 76 16"/><path d="M76 96 Q84 56 94 28"/><path d="M86 96 Q98 64 108 42"/></g><rect x="20" y="92" width="84" height="24" rx="6" fill="#d9c6a3"/><rect x="18" y="64" width="88" height="10" rx="4" fill="#c43430"/><path d="M62 69 L50 86 M62 69 L74 86" stroke="#c43430" stroke-width="4" stroke-linecap="round"/></g>
+                <g transform="translate(566,332)"><ellipse cx="44" cy="48" rx="22" ry="29" fill="#c93c34"/><ellipse cx="90" cy="52" rx="20" ry="26" fill="#e6b13c"/><ellipse cx="132" cy="48" rx="21" ry="28" fill="#3da073"/><path d="M22 48 L66 48 M70 52 L110 52 M111 48 L153 48" stroke="#fff4d6" stroke-width="2" stroke-opacity="0.7"/></g>
+              </svg>
+            </div>
+            <figcaption class="plate-caption">Çizim 6 — Özel Nevruz görseli: Bahar gecesinde ateş, semeni ve boyalı yumurtalar.</figcaption>
+          </figure>
+        </div>
+        <div class="entry-grid-2">
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Aile Kurma Gelenekleri</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Düğün, Kına ve Çeyiz</h3><p class="entry-text">El emeği çeyizler, kına gecesi türküleri ve kalabalık düğün sofraları yeni bir yuvanın sevincini yayar.</p><p class="entry-secret">Kına, hem yeni hayatın bereketini hem de anne evinden sevgiyle ayrılışın hatırasını simgeler.</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Yaşam Dönüm Noktaları</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Ad Verme ve İlk Adım</h3><p class="entry-text">Ad verme, kırk uçurma ve ilk adım (“diş buğdayı”, “ip kesme”) törenleri güzel dilekleri buluşturur.</p><p class="entry-secret">İlk adım töreninde bebeğin ayakları arasındaki ince bağ kesilerek “hayatta önü açık olsun” denir.</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>5–6 Mayıs · Bahar</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Hıdırellez</h3><p class="entry-text">Baharın bereketini karşılamak için gül ağacı altına dilek bırakma, ateş yakma ve pikniklerle kutlanır.</p><p class="entry-secret">İnsanlar gül ağacı altına istedikleri şeyin (ev, kitap, bisiklet) küçük çizimini bırakır.</p></article>
+          <article class="entry-card" tabindex="0"><span class="entry-meta"><span>Bozkır ve Meydan</span><span>+ Gizli Bilgi</span></span><h3 class="entry-title">Geleneksel Oyunlar</h3><p class="entry-text">Aşık oyunu, mangala (toguz kumalak), yağlı güreş, cirit ve halat çekme yaşayan miraslarımızdır.</p><p class="entry-secret">Mangala ve toguz kumalak oyunları binlerce yıllık tarihleriyle zekâyı geliştiren strateji oyunlarıdır.</p></article>
+        </div>
+        <div class="nevruz-spotlight">
+          <div>
+            <p class="nevruz-kicker">21 Mart · Özel Odak</p>
+            <h3>Nevruz: Yeni Gün ve Baharın Uyanışı</h3>
+            <p>Gece ile gündüzün eşitlendiği 21 Mart, Türk dünyasında “Yeni Gün” anlamındaki Nevruz ile karşılanır. Doğanın uyanışını, kırgınlıkların unutulup dostlukların tazelenmesini simgeleyen bu ortak bayram, Orta Asya'dan Anadolu ve Balkanlar'a coşkuyla yaşatılır.</p>
+          </div>
+          <div class="nevruz-symbols">
+            <div class="nevruz-item"><strong>Nevruz Ateşi</strong><span>Eski yılın ağırlıklarından arınma ve umut simgesi.</span></div>
+            <div class="nevruz-item"><strong>Semeni</strong><span>Bolluğu ve canlılığı temsil eden kırmızı kurdeleli buğday filizi.</span></div>
+            <div class="nevruz-item"><strong>Boyalı Yumurta</strong><span>Canlılık ve barış için tokuşturulan renkli yumurtalar.</span></div>
+            <div class="nevruz-item"><strong>Ortak Sofra</strong><span>Nevruz çorbası, sümelek, tatlılar ve komşu ziyaretleri.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">Aynı Kökten Uzanan Ortak Bir Miras</h2>
+          <p class="footer-text">Bu bireysel dijital sergi; kendi kendine anlatan rehberi, oyunları ve sesli çalgılarıyla tek bir çevrimdışı dosyada çalışır.</p>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-primary" id="btnFooterSunum">Oyunlu Sunumu Aç</button>
+          <button type="button" class="btn btn-secondary" id="btnFooterYazdir">Yazdır / PDF Kaydet</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Türk Dünyası Dijital Sergisi · Bireysel Okul Ödevi</span>
+        <span>Tamamı çevrimdışı çalışan tek dosyalık sürüm</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- === TAM EKRAN KENDİ KENDİNE ANLATAN OYUN SAHNESİ (8 AŞAMA) === -->
+  <div class="deck-overlay" id="sunumEkrani" role="dialog" aria-modal="true" aria-label="Animasyonlu, sesli ve oyunlu sergi sahnesi">
+    <div class="deck-top">
+      <div class="deck-top-left">
+        <span class="deck-brand">Kültür Kaşifi</span>
+        <span class="deck-count" id="slaytSayisi">Aşama 1 / 8</span>
+      </div>
+      <div class="deck-top-right">
+        <span class="deck-stars" id="yildizSayisi" aria-live="polite">★ 0 Yıldız</span>
+        <button type="button" class="btn btn-secondary btn-sm deck-toggle" id="btnSesliAnlat">Sesli Rehber</button>
+        <button type="button" class="btn btn-secondary btn-sm deck-toggle" id="btnOtoTur">Kendi İlerle</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnSunumKapat" title="Ana sayfada kaldığın konuya dön">← Sergiye Dön</button>
+      </div>
+    </div>
+    <div class="deck-accent-line" id="slaytRenkCizgisi"></div>
+    <div class="story-progress"><div class="story-progress-fill" id="otoCubuk"></div></div>
+
+    <div class="deck-stage" id="sunumSahne">
+      <!-- Canlı Maskot Rehber Şeridi -->
+      <div class="narrator-bar">
+        <div class="guide-mascot" id="rehberMaskot" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="20" fill="#fff" fill-opacity="0.18"/>
+            <path d="M24 6 L28 16 L38 16 L30 22 L33 32 L24 26 L15 32 L18 22 L10 16 L20 16 Z" fill="#fde3a4"/>
+            <circle cx="19" cy="21" r="2" fill="#1c1917"/>
+            <circle cx="29" cy="21" r="2" fill="#1c1917"/>
+            <path d="M19 26 Q24 30 29 26" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="narrator-copy">
+          <div class="narrator-label" id="anlaticiBaslik">Pusula Rehber</div>
+          <div class="narrator-text" id="anlaticiMetin" aria-live="polite"></div>
+        </div>
+        <div class="narrator-btns">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnTekrarDinle">Tekrar Anlat</button>
+        </div>
+      </div>
+
+      <!-- Aşama 1: Başlangıç Portalı -->
+      <div class="deck-slide is-active" data-color="#1c1917" data-title="Pusula Rehber · Yolculuk Başlıyor">
+        <div>
+          <p class="deck-kicker">Başlangıç · Aşama 1 / 8</p>
+          <h2 class="deck-title">Oynayarak Öğrenmeye Hazır mısın?</h2>
+          <p class="deck-lead">Üstteki <strong>Sesli Rehber</strong> ve <strong>Kendi İlerle</strong> düğmeleriyle ben sana bütün konuyu kendim anlatırım. İstediğin kapıdan başlayabilir ya da baştan sona oynayıp <strong>6 rozetin</strong> tamamını toplayabilirsin!</p>
+          <div class="play-panel">
+            <div class="play-head">
+              <span class="play-title">Altı Gizemli Kültür Kapısı</span>
+              <span class="play-progress" id="kapakRozetOzet">0 / 6 rozet</span>
+            </div>
+            <div class="route-stops">
+              <button type="button" class="route-stop-btn" data-jump-slide="1" style="--stop-c: var(--c-values);"><strong>1. Otağ Bekçisi</strong><span>Değerler senaryo oyunu</span></button>
+              <button type="button" class="route-stop-btn" data-jump-slide="2" style="--stop-c: var(--c-figures);"><strong>2. Zaman Yolcusu</strong><span>Ben kimim? bilmeceleri</span></button>
+              <button type="button" class="route-stop-btn" data-jump-slide="3" style="--stop-c: var(--c-works);"><strong>3. Müze Kuratörü</strong><span>Söz mü, taş mı? rafları</span></button>
+              <button type="button" class="route-stop-btn" data-jump-slide="4" style="--stop-c: var(--c-cuisine);"><strong>4. Usta Aşçı</strong><span>Ortak sofrayı kur!</span></button>
+              <button type="button" class="route-stop-btn" data-jump-slide="5" style="--stop-c: var(--c-music);"><strong>5. Bozkır Konseri</strong><span>Sesli çalgılar ve kulak testi</span></button>
+              <button type="button" class="route-stop-btn" data-jump-slide="6" style="--stop-c: var(--c-traditions);"><strong>6. Nevruz Şenliği</strong><span>Ateş yak, yumurta tokuştur</span></button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-primary" data-jump-slide="1">Maceraya Başla →</button>
+              <button type="button" class="btn btn-secondary" id="btnBaslangicOto">Otomatik Turu Aç</button>
+            </div>
+          </div>
+        </div>
+        <div class="deck-visual">
+          <div class="plate-visual" data-clone="slot-cover"></div>
+          <p class="deck-visual-caption">Sekiz köşeli yıldız sana altı kültür durağında yol gösterecek</p>
+        </div>
+      </div>
+
+      <!-- Aşama 2: Değerler Oyunu -->
+      <div class="deck-slide" data-color="#a9442e" data-title="1. Durak · Otağ Bekçisi Oyunu">
+        <div>
+          <p class="deck-kicker">Bölüm 1 · Aşama 2 / 8</p>
+          <h2 class="deck-title">Otağ Bekçisi: Doğru Değeri Seç!</h2>
+          <div class="play-panel">
+            <div class="play-head">
+              <span class="play-title">Bozkırda Bir Gün</span>
+              <span class="play-progress" id="degerlerIlerleme">Durum 1 / 3</span>
+            </div>
+            <div class="quiz-prompt" id="degerlerSoru"></div>
+            <div class="choice-grid" id="degerlerSecenekler"></div>
+            <div class="play-feedback" id="degerlerDonut">Doğru seçimi yap ve otağ ocağını daha parlak yak!</div>
+          </div>
+        </div>
+        <div class="deck-visual" id="gorselDegerler">
+          <div class="plate-visual" data-clone="slot-values"></div>
+          <div class="stage-fx" id="fxDegerler"></div>
+          <p class="deck-visual-caption">Doğru cevaplar otağ ateşine kıvılcım ekler</p>
+        </div>
+      </div>
+
+      <!-- Aşama 3: Şahsiyetler Oyunu -->
+      <div class="deck-slide" data-color="#0f767f" data-title="2. Durak · Zaman Yolcusu Bilmecesi">
+        <div>
+          <p class="deck-kicker">Bölüm 2 · Aşama 3 / 8</p>
+          <h2 class="deck-title">Zaman Yolcusu: Ben Kimim?</h2>
+          <div class="play-panel">
+            <div class="play-head">
+              <span class="play-title">Tarihten Gelen Bilmeceler</span>
+              <span class="play-progress" id="sahsiyetIlerleme">Bilmece 1 / 5</span>
+            </div>
+            <div class="quiz-prompt" id="sahsiyetSoru"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnIpucuAl">İpucu Ver</button>
+            </div>
+            <div class="choice-grid cols-3" id="sahsiyetSecenekler"></div>
+            <div class="play-feedback" id="sahsiyetDonut">İpucunu oku, merak edersen alttaki isimlere de tıkla!</div>
+            <div class="mini-chip-row" id="sahsiyetAtlas" aria-label="Dokuz şahsiyeti tanı"></div>
+          </div>
+        </div>
+        <div class="deck-visual" id="gorselSahsiyetler">
+          <div class="plate-visual" data-clone="slot-figures"></div>
+          <div class="stage-fx" id="fxSahsiyetler"></div>
+          <p class="deck-visual-caption">Her isim bir buluş, bir şiir ya da dev bir kubbe saklıyor</p>
+        </div>
+      </div>
+
+      <!-- Aşama 4: Eserler Oyunu -->
+      <div class="deck-slide" data-color="#9f6d12" data-title="3. Durak · Müze Kuratörü">
+        <div>
+          <p class="deck-kicker">Bölüm 3 · Aşama 4 / 8</p>
+          <h2 class="deck-title">Müze Kuratörü: Söz mü, Taş mı?</h2>
+          <div class="play-panel">
+            <div class="play-head">
+              <span class="play-title">Eseri Doğru Rafa Taşı</span>
+              <span class="play-progress" id="eserIlerleme">0 / 8</span>
+            </div>
+            <div class="sort-card-box" id="eserAktifKart">
+              <strong id="eserAd">Orhun Yazıtları</strong>
+              <span id="eserIpucu">8. yüzyılda taşlara kazınmış ilk yazılı belgeler</span>
+            </div>
+            <div class="sort-bins">
+              <button type="button" class="sort-bin-btn" data-bin="sozlu" id="btnRafSozlu">Yazılı / Sözlü Başyapıt</button>
+              <button type="button" class="sort-bin-btn" data-bin="mimari" id="btnRafMimari">Mimari Şaheser</button>
+            </div>
+            <div class="sort-shelf-grid">
+              <div class="sort-shelf"><strong>Yazılı ve Sözlü Rafı</strong><div class="shelf-tags" id="rafSozlu"></div></div>
+              <div class="sort-shelf"><strong>Mimari Rafı</strong><div class="shelf-tags" id="rafMimari"></div></div>
+            </div>
+            <div class="play-feedback" id="eserDonut">Sence bu eser bir kitap/destan mı yoksa bir yapı mı?</div>
+          </div>
+        </div>
+        <div class="deck-visual" id="gorselEserler">
+          <div class="plate-visual" data-clone="slot-works"></div>
+          <div class="stage-fx" id="fxEserler"></div>
+          <p class="deck-visual-caption">Her yerleştirdiğin eserin şaşırtıcı sırrını aç!</p>
+        </div>
+      </div>
+
+      <!-- Aşama 5: Mutfak Oyunu -->
+      <div class="deck-slide" data-color="#1f4c8f" data-title="4. Durak · Usta Aşçı ve Ortak Sofra">
+        <div>
+          <p class="deck-kicker">Bölüm 4 · Aşama 5 / 8</p>
+          <h2 class="deck-title">Usta Aşçı: Ortak Sofrayı Kur!</h2>
+          <div class="play-panel">
+            <div class="play-head">
+              <span class="play-title">Konuk Siparişi & Sini</span>
+              <span class="play-progress" id="mutfakIlerleme">0 / 6</span>
+            </div>
+            <div class="quiz-prompt" id="mutfakGorev"></div>
+            <div class="table-tray" id="sofraTepsisi" aria-live="polite">
+              <span class="tray-empty-hint">Siparişe uygun lezzete dokun ve siniye koy!</span>
+            </div>
+            <div class="dish-picker" id="yemekSecici"></div>
+            <div class="play-feedback" id="mutfakDonut">Altı lezzetin tamamını doğru sırayla sofraya yerleştir!</div>
+          </div>
+        </div>
+        <div class="deck-visual" id="gorselMutfak">
+          <div class="plate-visual" data-clone="slot-cuisine"></div>
+          <div class="stage-fx" id="fxMutfak"></div>
+          <p class="deck-visual-caption">Paylaşılan sofrada herkesin gönlü doyar</p>
+        </div>
+      </div>
+
+      <!-- Aşama 6: Müzik Atölyesi + Sesi Tanı -->
+      <div class="deck-slide" data-color="#22694a" data-title="5. Durak · Bozkır Konseri">
+        <div>
+          <p class="deck-kicker">Bölüm 5 · Aşama 6 / 8</p>
+          <h2 class="deck-title">Bozkır Konseri: Çal ve Tanı!</h2>
+          <div class="play-panel">
+            <div class="play-head">
+              <span class="play-title">Canlı Çalgı Atölyesi</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnMiniEzgi">Mini Ezgi Çal</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnSesiTani">Sesi Tanı!</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnTekrarCal" style="display:none;">Tekrar Dinlet</button>
+              </div>
+            </div>
+            <div class="inst-grid" id="calgiIzgara"></div>
+            <div class="play-feedback" id="muzikDonut">Bir çalgıya dokunarak şeklini ve sesini öğren, sonra “Sesi Tanı!” ile oyna!</div>
+          </div>
+        </div>
+        <div class="deck-visual" id="gorselMuzik">
+          <div class="plate-visual" data-clone="slot-music"></div>
+          <div class="stage-fx" id="fxMuzik"></div>
+          <p class="deck-visual-caption">UNESCO ozanlık ve âşıklık geleneği canlı sesle buluşuyor</p>
+        </div>
+      </div>
+
+      <!-- Aşama 7: Nevruz Şenliği Oyunu -->
+      <div class="deck-slide" data-color="#3e3885" data-title="6. Durak · Nevruz Şenlik Meydanı">
+        <div>
+          <p class="deck-kicker">Bölüm 6 · Aşama 7 / 8 · Özel Nevruz Oyunu</p>
+          <h2 class="deck-title">Nevruz Şenlik Meydanı!</h2>
+          <div class="play-panel">
+            <div class="play-head">
+              <span class="play-title">Dört Adımda Baharı Kutla</span>
+              <span class="play-progress" id="gelenekIlerleme">0 / 4</span>
+            </div>
+            <div class="trad-grid" id="gelenekSecici"></div>
+            <div class="egg-row" aria-label="Boyalı yumurta tokuşturma düellosu">
+              <span style="font-size:0.79rem; font-weight:600; color:var(--ink-soft);">Yumurta Düellosu:</span>
+              <button type="button" class="egg-btn" data-egg="Kırmızı" style="background:#c93c34;">Al</button>
+              <button type="button" class="egg-btn" data-egg="Altın" style="background:#d49924;">Sarı</button>
+              <button type="button" class="egg-btn" data-egg="Yeşil" style="background:#2f8c63;">Yeşil</button>
+            </div>
+            <div class="play-feedback" id="gelenekDonut">Nevruz ateşini yak, çiçekleri açtır ve yumurtanı tokuştur!</div>
+          </div>
+        </div>
+        <div class="deck-visual" id="gorselGelenek">
+          <div class="plate-visual" data-clone="slot-traditions"></div>
+          <div class="stage-fx" id="fxGelenek"></div>
+          <p class="deck-visual-caption">21 Mart Nevruz: Bahar gecesinde ateş, semeni ve bayram neşesi</p>
+        </div>
+      </div>
+
+      <!-- Aşama 8: Büyük Final & Taç Töreni -->
+      <div class="deck-slide is-centered" data-color="#1c1917" data-title="Büyük Final · Kültür Kaşifi">
+        <div>
+          <p class="deck-kicker">Büyük Final · Aşama 8 / 8</p>
+          <h2 class="deck-title">Kültür Kaşifi Taç Töreni!</h2>
+          <p class="rank-line" id="unvanSatiri">Unvanın: Meraklı Yolcu · Topladığın yıldızlarla yeni unvanlar aç!</p>
+          <div class="deck-summary-grid" id="finalRozetler">
+            <div class="deck-summary-card" data-badge="values" style="--tile-color: var(--c-values);"><strong>1. Değerler <em aria-hidden="true">○</em></strong><span>Otağ Bekçisi rozeti</span></div>
+            <div class="deck-summary-card" data-badge="figures" style="--tile-color: var(--c-figures);"><strong>2. Şahsiyetler <em aria-hidden="true">○</em></strong><span>Zaman Yolcusu rozeti</span></div>
+            <div class="deck-summary-card" data-badge="works" style="--tile-color: var(--c-works);"><strong>3. Eserler <em aria-hidden="true">○</em></strong><span>Müze Kuratörü rozeti</span></div>
+            <div class="deck-summary-card" data-badge="cuisine" style="--tile-color: var(--c-cuisine);"><strong>4. Mutfak <em aria-hidden="true">○</em></strong><span>Usta Aşçı rozeti</span></div>
+            <div class="deck-summary-card" data-badge="music" style="--tile-color: var(--c-music);"><strong>5. Müzik <em aria-hidden="true">○</em></strong><span>Ozan Ruhu rozeti</span></div>
+            <div class="deck-summary-card" data-badge="traditions" style="--tile-color: var(--c-traditions);"><strong>6. Gelenekler <em aria-hidden="true">○</em></strong><span>Bahar Elçisi rozeti</span></div>
+          </div>
+          <div class="play-panel" style="text-align:left; margin-bottom:14px;">
+            <div class="play-head">
+              <span class="play-title">Final Etabı: 4 Hızlı Hatırlama Sorusu</span>
+              <span class="play-progress" id="finalIlerleme">Soru 1 / 4</span>
+            </div>
+            <div class="quiz-prompt" id="finalSoru"></div>
+            <div class="choice-grid cols-3" id="finalSecenekler"></div>
+            <div class="play-feedback" id="finalDonut">Son soruları bilip konfeti şölenini başlat!</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:9px; justify-content:center;">
+            <button type="button" class="btn btn-primary" id="btnBasaDon">Baştan Oyna</button>
+            <button type="button" class="btn btn-secondary" id="btnSunumYazdir">Yazdır / PDF</button>
+            <button type="button" class="btn btn-secondary" id="btnSergiyeDon">Sergi Sayfasına Dön</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck-bottom">
+      <button type="button" class="btn btn-secondary btn-sm" id="btnOnceki">← Önceki</button>
+      <div class="deck-dots" id="slaytNoktalari" aria-label="Aşama seçici"></div>
+      <span class="deck-hint">Klavye: ← / → · Esc</span>
+      <button type="button" class="btn btn-primary btn-sm" id="btnSonraki">Sonraki →</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* === 0. Güvenli Zamanlayıcı Deposu (Eski gecikmeler asla çakışmasın) === */
+      let pendingTimers = [];
+      function schedule(fn, ms) {
+        const id = setTimeout(function () {
+          pendingTimers = pendingTimers.filter(function (t) { return t !== id; });
+          fn();
+        }, ms);
+        pendingTimers.push(id);
+        return id;
+      }
+      function clearPending() {
+        pendingTimers.forEach(function (id) { clearTimeout(id); });
+        pendingTimers = [];
+      }
+
+      /* === 1. Çevrimdışı Gerçekçi Akustik Ses Motoru === */
+      let audioCtx = null;
+      let masterBus = null;
+      function getAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) {
+              audioCtx = new Ctx();
+              const comp = audioCtx.createDynamicsCompressor();
+              comp.threshold.value = -14;
+              comp.knee.value = 18;
+              comp.ratio.value = 5;
+              comp.attack.value = 0.004;
+              comp.release.value = 0.14;
+              const masterGain = audioCtx.createGain();
+              masterGain.gain.value = 0.92;
+              comp.connect(masterGain);
+              masterGain.connect(audioCtx.destination);
+              masterBus = comp;
+            }
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        } catch (err) {
+          return null;
+        }
+        return audioCtx;
+      }
+      function getOut() {
+        const ctx = getAudio();
+        return ctx ? (masterBus || ctx.destination) : null;
+      }
+      function playTone(freq, duration, type, volume, endFreq) {
+        const ctx = getAudio();
+        const out = getOut();
+        if (!ctx || !out) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(volume || 0.12, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(out);
+          osc.start(now);
+          osc.stop(now + duration + 0.04);
+        } catch (err) { /* Sessiz devam */ }
+      }
+      function playWin() {
+        playTone(523.25, 0.15, "triangle", 0.11);
+        setTimeout(function () { playTone(659.25, 0.17, "triangle", 0.11); }, 85);
+        setTimeout(function () { playTone(783.99, 0.28, "triangle", 0.12); }, 170);
+      }
+      function playTap() { playTone(560, 0.09, "sine", 0.07); }
+      function playRetry() { playTone(250, 0.17, "sine", 0.08, 200); }
+      function playNoiseBurst(duration, filterFreq, volume, qVal, filterType) {
+        const ctx = getAudio();
+        const out = getOut();
+        if (!ctx || !out) return;
+        try {
+          const sampleRate = ctx.sampleRate;
+          const length = Math.max(1, Math.floor(sampleRate * duration));
+          const buf = ctx.createBuffer(1, length, sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filt = ctx.createBiquadFilter();
+          filt.type = filterType || "bandpass";
+          filt.frequency.value = filterFreq || 1800;
+          filt.Q.value = qVal || 2;
+          const gain = ctx.createGain();
+          const now = ctx.currentTime;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(volume || 0.08, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          src.connect(filt);
+          filt.connect(gain);
+          gain.connect(out);
+          src.start(now);
+          src.stop(now + duration + 0.03);
+        } catch (err) { /* Sessiz devam */ }
+      }
+
+      /* Karplus-Strong Gerçekçi Telli Çalgı Sentezi (Kopuz, Bağlama, Dombra) */
+      function buildPluckBuffer(ctx, freq, duration, opts) {
+        const sr = ctx.sampleRate;
+        const len = Math.max(1, Math.floor(sr * duration));
+        const buf = ctx.createBuffer(1, len, sr);
+        const out = buf.getChannelData(0);
+        const period = Math.max(2, Math.floor(sr / Math.max(55, freq)));
+        const decay = (opts && opts.decay) || 0.994;
+        const bright = (opts && typeof opts.bright === "number") ? opts.bright : 0.45;
+        const pickPos = (opts && opts.pickPos) || 0.28;
+        const delayLine = new Float32Array(period);
+        let lp = 0;
+        for (let i = 0; i < period; i++) {
+          const white = Math.random() * 2 - 1;
+          const pluckShape = Math.sin(Math.PI * (i / period));
+          /* Mızrap/parmak darbesi yumuşatma + doğal armonik şekillendirme */
+          const comb = (i >= Math.floor(period * pickPos)) ? 0.65 : 1.0;
+          lp = lp * (1 - bright) + white * bright;
+          delayLine[i] = (lp * 0.72 + white * 0.28 * bright) * (0.45 + 0.55 * pluckShape) * comb;
+        }
+        let idx = 0;
+        let prev = 0;
+        for (let i = 0; i < len; i++) {
+          const cur = delayLine[idx];
+          const avg = 0.5 * (cur + prev);
+          const next = avg * decay;
+          prev = cur;
+          delayLine[idx] = next;
+          out[i] = cur;
+          idx += 1;
+          if (idx >= period) idx = 0;
+        }
+        return buf;
+      }
+
+      function playPluckedString(freq, duration, opts) {
+        const ctx = getAudio();
+        const out = getOut();
+        if (!ctx || !out) return;
+        try {
+          const o = opts || {};
+          const courses = o.courses || 1;
+          const detuneCents = o.detuneCents || 4.5;
+          const vol = o.volume || 0.42;
+          const bodyFreq = o.bodyFreq || 380;
+          const bodyGain = o.bodyGain || 5;
+          const lpFreq = o.bodyLp || 3000;
+
+          const bodyEq = ctx.createBiquadFilter();
+          bodyEq.type = "peaking";
+          bodyEq.frequency.value = bodyFreq;
+          bodyEq.Q.value = o.bodyQ || 1.5;
+          bodyEq.gain.value = bodyGain;
+
+          const woodEq = ctx.createBiquadFilter();
+          woodEq.type = "peaking";
+          woodEq.frequency.value = o.nasalFreq || 1250;
+          woodEq.Q.value = 2.0;
+          woodEq.gain.value = o.nasalGain || 3;
+
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = lpFreq;
+
+          const master = ctx.createGain();
+          const now = ctx.currentTime;
+          master.gain.setValueAtTime(vol, now);
+          master.gain.setValueAtTime(vol, now + Math.max(0.05, duration - 0.14));
+          master.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.04);
+
+          bodyEq.connect(woodEq);
+          woodEq.connect(lp);
+          lp.connect(master);
+          master.connect(out);
+
+          for (let c = 0; c < courses; c++) {
+            const ratio = c === 0 ? 1 : Math.pow(2, (c % 2 === 1 ? detuneCents : -detuneCents) / 1200);
+            const buf = buildPluckBuffer(ctx, freq * ratio, duration + 0.05, o);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const g = ctx.createGain();
+            g.gain.value = (c === 0 ? 1 : 0.72) / Math.sqrt(courses);
+            src.connect(g);
+            g.connect(bodyEq);
+            src.start(now + c * 0.0045);
+          }
+
+          /* Tezene / parmak ucu ahşap tık sesi */
+          if (o.clickVol) {
+            playNoiseBurst(0.018, o.clickFreq || 2600, o.clickVol, 1.4, "bandpass");
+          }
+        } catch (err) { /* Sessiz devam */ }
+      }
+
+      /* Tar / Kamança — Formantlı ve Vibratolu Yaylı Makam Motoru */
+      function playBowedNote(freq, duration, opts) {
+        const ctx = getAudio();
+        const out = getOut();
+        if (!ctx || !out) return;
+        try {
+          const o = opts || {};
+          const now = ctx.currentTime;
+          const vol = o.volume || 0.14;
+          const slideFrom = o.slideFrom || freq * 0.96;
+
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          osc1.type = "sawtooth";
+          osc2.type = "triangle";
+
+          osc1.frequency.setValueAtTime(slideFrom, now);
+          osc1.frequency.exponentialRampToValueAtTime(freq, now + 0.075);
+          osc2.frequency.setValueAtTime(slideFrom, now);
+          osc2.frequency.exponentialRampToValueAtTime(freq, now + 0.075);
+
+          /* Doğal el vibratosu */
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 5.4;
+          lfoGain.gain.setValueAtTime(0, now);
+          lfoGain.gain.linearRampToValueAtTime(freq * 0.011, now + Math.min(0.18, duration * 0.45));
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc1.frequency);
+          lfoGain.connect(osc2.frequency);
+
+          /* Ahşap gövde formantları */
+          const f1 = ctx.createBiquadFilter();
+          f1.type = "peaking";
+          f1.frequency.value = 520;
+          f1.Q.value = 2.2;
+          f1.gain.value = 7;
+
+          const f2 = ctx.createBiquadFilter();
+          f2.type = "peaking";
+          f2.frequency.value = 1480;
+          f2.Q.value = 2.5;
+          f2.gain.value = 5.5;
+
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 2900;
+
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.055);
+          g.gain.setValueAtTime(vol * 0.9, now + Math.max(0.07, duration - 0.1));
+          g.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.05);
+
+          const m1 = ctx.createGain(); m1.gain.value = 0.55;
+          const m2 = ctx.createGain(); m2.gain.value = 0.55;
+          osc1.connect(m1); m1.connect(f1);
+          osc2.connect(m2); m2.connect(f1);
+          f1.connect(f2);
+          f2.connect(lp);
+          lp.connect(g);
+          g.connect(out);
+
+          /* İnce reçine/yay sürtünme sesi */
+          playNoiseBurst(duration * 0.85, 2250, 0.016, 3.0, "bandpass");
+
+          osc1.start(now); osc2.start(now); lfo.start(now);
+          osc1.stop(now + duration + 0.08);
+          osc2.stop(now + duration + 0.08);
+          lfo.stop(now + duration + 0.08);
+        } catch (err) { /* Sessiz devam */ }
+      }
+
+      /* Ney — Nefes Sütunlu Gerçekçi Kamış Üflemeli Motoru */
+      function playNeyNote(freq, duration, opts) {
+        const ctx = getAudio();
+        const out = getOut();
+        if (!ctx || !out) return;
+        try {
+          const o = opts || {};
+          const now = ctx.currentTime;
+          const vol = o.volume || 0.16;
+
+          const fund = ctx.createOscillator();
+          const harm = ctx.createOscillator();
+          fund.type = "sine";
+          harm.type = "triangle";
+          const startF = o.slideFrom || freq * 0.985;
+          fund.frequency.setValueAtTime(startF, now);
+          fund.frequency.exponentialRampToValueAtTime(freq, now + 0.11);
+          harm.frequency.setValueAtTime(startF * 2, now);
+          harm.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.11);
+
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 4.6;
+          lfoGain.gain.setValueAtTime(0, now);
+          lfoGain.gain.linearRampToValueAtTime(freq * 0.007, now + Math.min(0.26, duration * 0.5));
+          lfo.connect(lfoGain);
+          lfoGain.connect(fund.frequency);
+
+          const gFund = ctx.createGain();
+          gFund.gain.setValueAtTime(0.001, now);
+          gFund.gain.linearRampToValueAtTime(vol, now + 0.11);
+          gFund.gain.setValueAtTime(vol * 0.88, now + Math.max(0.14, duration - 0.18));
+          gFund.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.08);
+
+          const gHarm = ctx.createGain();
+          gHarm.gain.setValueAtTime(0.001, now);
+          gHarm.gain.linearRampToValueAtTime(vol * 0.22, now + 0.14);
+          gHarm.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.06);
+
+          fund.connect(gFund); gFund.connect(out);
+          harm.connect(gHarm); gHarm.connect(out);
+
+          /* İki katmanlı gerçekçi üfleme/nefes sesi */
+          const sr = ctx.sampleRate;
+          const len = Math.max(1, Math.floor(sr * (duration + 0.08)));
+          const nBuf = ctx.createBuffer(1, len, sr);
+          const nData = nBuf.getChannelData(0);
+          for (let i = 0; i < len; i++) nData[i] = Math.random() * 2 - 1;
+          const nSrc = ctx.createBufferSource();
+          nSrc.buffer = nBuf;
+
+          const pipe = ctx.createBiquadFilter();
+          pipe.type = "bandpass";
+          pipe.frequency.setValueAtTime(freq * 1.02, now);
+          pipe.Q.value = 11;
+
+          const air = ctx.createBiquadFilter();
+          air.type = "bandpass";
+          air.frequency.value = 1750;
+          air.Q.value = 1.6;
+
+          const nGain1 = ctx.createGain();
+          nGain1.gain.setValueAtTime(0.001, now);
+          nGain1.gain.linearRampToValueAtTime(0.065, now + 0.09);
+          nGain1.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.06);
+
+          const nGain2 = ctx.createGain();
+          nGain2.gain.setValueAtTime(0.001, now);
+          nGain2.gain.linearRampToValueAtTime(0.022, now + 0.07);
+          nGain2.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.05);
+
+          nSrc.connect(pipe); pipe.connect(nGain1); nGain1.connect(out);
+          nSrc.connect(air); air.connect(nGain2); nGain2.connect(out);
+
+          fund.start(now); harm.start(now); lfo.start(now); nSrc.start(now);
+          fund.stop(now + duration + 0.12);
+          harm.stop(now + duration + 0.12);
+          lfo.stop(now + duration + 0.12);
+          nSrc.stop(now + duration + 0.12);
+        } catch (err) { /* Sessiz devam */ }
+      }
+
+      /* Def — Gerçekçi Deri Gövde (Düm / Tek) ve Pirinç Zil Şıngırtısı */
+      function playDefHit(kind, vol) {
+        const ctx = getAudio();
+        const out = getOut();
+        if (!ctx || !out) return;
+        const v = vol || 1;
+        try {
+          const now = ctx.currentTime;
+          if (kind === "dum") {
+            const osc = ctx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(158, now);
+            osc.frequency.exponentialRampToValueAtTime(66, now + 0.18);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.46 * v, now + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            osc.connect(g); g.connect(out);
+            osc.start(now); osc.stop(now + 0.36);
+
+            const over = ctx.createOscillator();
+            over.type = "triangle";
+            over.frequency.setValueAtTime(220, now);
+            over.frequency.exponentialRampToValueAtTime(125, now + 0.12);
+            const go = ctx.createGain();
+            go.gain.setValueAtTime(0.11 * v, now);
+            go.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            over.connect(go); go.connect(out);
+            over.start(now); over.stop(now + 0.16);
+
+            playNoiseBurst(0.045, 420, 0.09 * v, 0.9, "lowpass");
+          } else if (kind === "tek") {
+            const osc = ctx.createOscillator();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(195, now + 0.075);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.16 * v, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.connect(g); g.connect(out);
+            osc.start(now); osc.stop(now + 0.12);
+            playNoiseBurst(0.055, 2900, 0.16 * v, 1.1, "highpass");
+            /* Hafif kenar zili dokunuşu */
+            playDefHit("zil", 0.38 * v);
+          } else {
+            /* İnharmonik pirinç zil halkaları */
+            const freqs = [5180, 6480, 7920, 9340];
+            freqs.forEach(function (f, i) {
+              const o = ctx.createOscillator();
+              o.type = "sine";
+              o.frequency.setValueAtTime(f + Math.random() * 140, now);
+              const g = ctx.createGain();
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.linearRampToValueAtTime((0.028 - i * 0.004) * v, now + 0.003);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.11 + (i % 2) * 0.04);
+              o.connect(g); g.connect(out);
+              o.start(now); o.stop(now + 0.16);
+            });
+            playNoiseBurst(0.09, 6800, 0.09 * v, 1.2, "highpass");
+          }
+        } catch (err) { /* Sessiz devam */ }
+      }
+
+      /* Çalgıya özel ortak ses profilleri */
+      const kopuzOpts = { courses: 1, decay: 0.9958, bright: 0.24, pickPos: 0.32, bodyFreq: 190, bodyGain: 7, nasalFreq: 480, nasalGain: 3, bodyLp: 1450, volume: 0.52, clickVol: 0.015, clickFreq: 1000 };
+      const baglamaOpts = { courses: 2, detuneCents: 5.2, decay: 0.9964, bright: 0.66, pickPos: 0.22, bodyFreq: 390, bodyGain: 5.5, nasalFreq: 1320, nasalGain: 5, bodyLp: 3800, volume: 0.42, clickVol: 0.032, clickFreq: 2800 };
+      const dombraOpts = { courses: 2, detuneCents: 2.2, decay: 0.9912, bright: 0.56, pickPos: 0.26, bodyFreq: 330, bodyGain: 5, nasalFreq: 980, nasalGain: 3.5, bodyLp: 2700, volume: 0.46, clickVol: 0.036, clickFreq: 2200 };
+
+      let musicTimers = [];
+      function clearMusicTimers() {
+        while (musicTimers.length) clearTimeout(musicTimers.pop());
+      }
+      function scheduleMusic(fn, ms) {
+        const id = setTimeout(fn, ms);
+        musicTimers.push(id);
+        return id;
+      }
+
+      /* Kısa ve net tanıtım sesi (Sesi Tanı! ve hızlı tıklama için) */
+      function playInstSound(id) {
+        clearMusicTimers();
+        if (id === "kopuz") {
+          playPluckedString(146.83, 1.35, kopuzOpts);
+          scheduleMusic(function () { playPluckedString(220.00, 1.1, kopuzOpts); }, 310);
+          scheduleMusic(function () { playPluckedString(196.00, 1.0, kopuzOpts); }, 610);
+          scheduleMusic(function () { playPluckedString(146.83, 1.3, kopuzOpts); }, 880);
+        } else if (id === "baglama") {
+          /* Gerçekçi çift telli Hüseyni tezene riff + dem teli */
+          playPluckedString(146.83, 1.1, Object.assign({}, baglamaOpts, { volume: 0.2 }));
+          const riff = [
+            { f: 293.66, t: 0, d: 0.55 },
+            { f: 349.23, t: 155, d: 0.45 },
+            { f: 392.00, t: 310, d: 0.45 },
+            { f: 440.00, t: 465, d: 0.65 },
+            { f: 392.00, t: 690, d: 0.55 },
+            { f: 349.23, t: 860, d: 0.7 }
+          ];
+          riff.forEach(function (n) {
+            scheduleMusic(function () { playPluckedString(n.f, n.d, baglamaOpts); }, n.t);
+          });
+        } else if (id === "dombra") {
+          /* İki telli hızlı Kazak dörtnal ritmi (A3+D3 açık teller) */
+          const gallop = [
+            { f: 220, drone: 146.83, t: 0 },
+            { f: 329.63, drone: 0, t: 100 },
+            { f: 220, drone: 0, t: 195 },
+            { f: 220, drone: 146.83, t: 280 },
+            { f: 329.63, drone: 0, t: 380 },
+            { f: 293.66, drone: 146.83, t: 480 },
+            { f: 329.63, drone: 0, t: 600 },
+            { f: 220, drone: 146.83, t: 710 }
+          ];
+          gallop.forEach(function (n) {
+            scheduleMusic(function () {
+              if (n.drone) playPluckedString(n.drone, 0.32, Object.assign({}, dombraOpts, { volume: 0.28 }));
+              playPluckedString(n.f, 0.38, dombraOpts);
+            }, n.t);
+          });
+        } else if (id === "tar") {
+          /* Expressive Kafkasya / Hicaz yaylı makam motifi */
+          playBowedNote(392.00, 0.42, { slideFrom: 370 });
+          scheduleMusic(function () { playBowedNote(415.30, 0.38, { slideFrom: 392 }); }, 310);
+          scheduleMusic(function () { playBowedNote(493.88, 0.46, { slideFrom: 440 }); }, 600);
+          scheduleMusic(function () { playBowedNote(440.00, 0.72, { slideFrom: 493.88 }); }, 930);
+        } else if (id === "ney") {
+          /* Huzurlu kamış nefesli taksim çağrısı */
+          playNeyNote(523.25, 0.85, { slideFrom: 505 });
+          scheduleMusic(function () { playNeyNote(587.33, 0.72, { slideFrom: 523.25 }); }, 640);
+          scheduleMusic(function () { playNeyNote(523.25, 0.95, { slideFrom: 587.33 }); }, 1180);
+        } else if (id === "def") {
+          /* Düm - tek - zil - zil - düm - tek */
+          playDefHit("dum", 1.0);
+          scheduleMusic(function () { playDefHit("tek", 0.95); }, 210);
+          scheduleMusic(function () { playDefHit("zil", 0.9); }, 370);
+          scheduleMusic(function () { playDefHit("zil", 0.85); }, 470);
+          scheduleMusic(function () { playDefHit("dum", 1.0); }, 610);
+          scheduleMusic(function () { playDefHit("tek", 0.9); }, 820);
+        }
+      }
+
+      /* Mini Ezgi Çal — Seçili çalgının gerçek uzun halk ezgisi (3–4 saniye) */
+      function playInstMelody(id) {
+        clearMusicTimers();
+        if (id === "kopuz") {
+          const phrase = [
+            { f: 146.83, t: 0, d: 1.5, drone: 98.0 },
+            { f: 174.61, t: 360, d: 1.1 },
+            { f: 196.00, t: 690, d: 1.15 },
+            { f: 220.00, t: 1030, d: 1.4, drone: 146.83 },
+            { f: 196.00, t: 1470, d: 1.1 },
+            { f: 174.61, t: 1800, d: 1.05 },
+            { f: 164.81, t: 2130, d: 1.1 },
+            { f: 146.83, t: 2490, d: 1.85, drone: 98.0 }
+          ];
+          phrase.forEach(function (n) {
+            scheduleMusic(function () {
+              if (n.drone) playPluckedString(n.drone, n.d, Object.assign({}, kopuzOpts, { volume: 0.25 }));
+              playPluckedString(n.f, n.d, kopuzOpts);
+            }, n.t);
+          });
+          return 3100;
+        } else if (id === "baglama") {
+          /* Anadolu Hüseyni Türkü Ezgisi (çift tel + dem teli vurgusu) */
+          const tune = [
+            { f: 293.66, t: 0, d: 0.55, drone: 146.83 },
+            { f: 329.63, t: 190, d: 0.42 },
+            { f: 349.23, t: 360, d: 0.45 },
+            { f: 392.00, t: 540, d: 0.55, drone: 196.00 },
+            { f: 440.00, t: 790, d: 0.72, drone: 220.00 },
+            { f: 440.00, t: 1120, d: 0.38 },
+            { f: 392.00, t: 1300, d: 0.42 },
+            { f: 349.23, t: 1490, d: 0.48, drone: 146.83 },
+            { f: 392.00, t: 1740, d: 0.42 },
+            { f: 349.23, t: 1930, d: 0.42 },
+            { f: 329.63, t: 2120, d: 0.46 },
+            { f: 293.66, t: 2370, d: 0.5, drone: 146.83 },
+            { f: 293.66, t: 2630, d: 0.38 },
+            { f: 293.66, t: 2810, d: 1.25, drone: 146.83 }
+          ];
+          tune.forEach(function (n) {
+            scheduleMusic(function () {
+              if (n.drone) playPluckedString(n.drone, n.d + 0.3, Object.assign({}, baglamaOpts, { volume: 0.19 }));
+              playPluckedString(n.f, n.d + 0.15, baglamaOpts);
+            }, n.t);
+          });
+          return 3450;
+        } else if (id === "dombra") {
+          /* Hızlı Kazak Küy Ezgisi (iki telli dörtnal vuruşlar) */
+          const kuy = [
+            { f: 220, drone: 146.83, t: 0 }, { f: 329.63, t: 105 }, { f: 220, t: 210 }, { f: 220, drone: 146.83, t: 295 },
+            { f: 329.63, t: 400 }, { f: 349.23, drone: 146.83, t: 505 }, { f: 329.63, t: 610 }, { f: 293.66, drone: 146.83, t: 720 },
+            { f: 220, drone: 146.83, t: 890 }, { f: 329.63, t: 995 }, { f: 392.00, drone: 196.00, t: 1100 }, { f: 440.00, t: 1210 },
+            { f: 392.00, t: 1320 }, { f: 349.23, drone: 146.83, t: 1425 }, { f: 329.63, t: 1530 }, { f: 293.66, drone: 146.83, t: 1640 },
+            { f: 261.63, drone: 146.83, t: 1810 }, { f: 293.66, t: 1920 }, { f: 329.63, drone: 146.83, t: 2025 }, { f: 293.66, t: 2135 },
+            { f: 220, drone: 146.83, t: 2255 }, { f: 220, t: 2360 }, { f: 293.66, drone: 146.83, t: 2475 }
+          ];
+          kuy.forEach(function (n, idx) {
+            scheduleMusic(function () {
+              const dur = idx === kuy.length - 1 ? 0.9 : 0.36;
+              if (n.drone) playPluckedString(n.drone, dur, Object.assign({}, dombraOpts, { volume: 0.25 }));
+              playPluckedString(n.f, dur, dombraOpts);
+            }, n.t);
+          });
+          return 2950;
+        } else if (id === "tar") {
+          /* Azerbaycan / Kafkasya Hicaz Yaylı Ezgisi */
+          const makam = [
+            { f: 329.63, t: 0, d: 0.48, s: 310 },
+            { f: 349.23, t: 400, d: 0.38, s: 329.63 },
+            { f: 415.30, t: 720, d: 0.56, s: 349.23 },
+            { f: 440.00, t: 1180, d: 0.46, s: 415.30 },
+            { f: 493.88, t: 1580, d: 0.62, s: 440.00 },
+            { f: 440.00, t: 2100, d: 0.44, s: 493.88 },
+            { f: 415.30, t: 2480, d: 0.46, s: 440.00 },
+            { f: 349.23, t: 2860, d: 0.44, s: 415.30 },
+            { f: 329.63, t: 3240, d: 0.92, s: 349.23 }
+          ];
+          makam.forEach(function (n) {
+            scheduleMusic(function () { playBowedNote(n.f, n.d, { slideFrom: n.s }); }, n.t);
+          });
+          return 4000;
+        } else if (id === "ney") {
+          /* Huzurlu Hicaz Ney Taksimi */
+          const taksim = [
+            { f: 440.00, t: 0, d: 0.95, s: 425 },
+            { f: 466.16, t: 760, d: 0.65, s: 440 },
+            { f: 554.37, t: 1260, d: 0.88, s: 466.16 },
+            { f: 587.33, t: 1960, d: 1.05, s: 554.37 },
+            { f: 554.37, t: 2820, d: 0.68, s: 587.33 },
+            { f: 466.16, t: 3340, d: 0.65, s: 554.37 },
+            { f: 440.00, t: 3860, d: 1.25, s: 466.16 }
+          ];
+          taksim.forEach(function (n) {
+            scheduleMusic(function () { playNeyNote(n.f, n.d, { slideFrom: n.s }); }, n.t);
+          });
+          return 4600;
+        } else if (id === "def") {
+          /* Canlı 9/8 Aksak ve 4/4 Türk Halk Oyunu Ritmi */
+          const groove = [
+            ["dum", 0, 1.0], ["tek", 210, 0.9], ["dum", 420, 0.95], ["tek", 630, 0.9],
+            ["dum", 840, 1.0], ["zil", 990, 0.85], ["tek", 1110, 0.95], ["zil", 1250, 0.9],
+            ["dum", 1420, 1.0], ["tek", 1630, 0.9], ["dum", 1840, 0.95], ["tek", 2050, 0.95],
+            ["zil", 2200, 0.95], ["zil", 2300, 0.85], ["tek", 2420, 1.0], ["dum", 2680, 1.08]
+          ];
+          groove.forEach(function (g) {
+            scheduleMusic(function () { playDefHit(g[0], g[2]); }, g[1]);
+          });
+          return 3000;
+        }
+        return 1500;
+      }
+
+      /* === 2. Efektler === */
+      function spawnFx(containerId, colors, isPetal, count) {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        const n = count || 14;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement("span");
+          el.className = isPetal ? "fx-petal" : "fx-spark";
+          el.style.left = (10 + Math.random() * 80) + "%";
+          el.style.background = colors[i % colors.length];
+          el.style.setProperty("--dx", Math.round((Math.random() - 0.5) * 110) + "px");
+          el.style.animationDelay = (Math.random() * 0.28) + "s";
+          box.appendChild(el);
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2100);
+        }
+      }
+
+      /* === 3. Ana Sayfa: Merak Kartları, Süzgeç ve Harita === */
+      document.querySelectorAll(".entry-card").forEach(function (card) {
+        function toggleCard() {
+          const opened = card.classList.toggle("is-revealed");
+          const span = card.querySelector(".entry-meta span:last-child");
+          if (span) span.textContent = opened ? "− Gizle" : "+ Gizli Bilgi";
+          playTap();
+        }
+        card.addEventListener("click", toggleCard);
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const group = btn.getAttribute("data-filter-group");
+          const filter = btn.getAttribute("data-filter");
+          document.querySelectorAll('.filter-btn[data-filter-group="' + group + '"]').forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          document.querySelectorAll('.entry-card[data-group="' + group + '"]').forEach(function (card) {
+            card.classList.toggle("is-hidden", filter !== "all" && card.getAttribute("data-cat") !== filter);
+          });
+          playTap();
+        });
+      });
+
+      const sections = Array.from(document.querySelectorAll("section.chapter[id]"));
+      const navItems = document.querySelectorAll("[data-section]");
+      if ("IntersectionObserver" in window && sections.length) {
+        const obs = new IntersectionObserver(function (entries) {
+          let best = null;
+          entries.forEach(function (en) {
+            if (en.isIntersecting && (!best || en.intersectionRatio > best.intersectionRatio)) best = en;
+          });
+          if (best && best.target && best.target.id) {
+            navItems.forEach(function (el) {
+              el.classList.toggle("is-active", el.getAttribute("data-section") === best.target.id);
+            });
+          }
+        }, { rootMargin: "-22% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] });
+        sections.forEach(function (s) { obs.observe(s); });
+      }
+
+      /* === 4. SVG Çizimlerini Benzersiz Kimlikle Sunuma Kopyalama === */
+      document.querySelectorAll("[data-clone]").forEach(function (target, idx) {
+        const source = document.getElementById(target.getAttribute("data-clone"));
+        if (!source) return;
+        const suffix = "_s" + idx;
+        target.innerHTML = source.innerHTML
+          .replace(/id="([^"]+)"/g, function (_, id) { return 'id="' + id + suffix + '"'; })
+          .replace(/url\(#([^)]+)\)/g, function (_, id) { return "url(#" + id + suffix + ")"; });
+      });
+
+      /* === 5. Yıldız, Rozet ve Unvan Sistemi (Çift puan hatası yok!) === */
+      let stars = 0;
+      const earnedStarKeys = new Set();
+      const badges = { values: false, figures: false, works: false, cuisine: false, music: false, traditions: false };
+      const starEl = document.getElementById("yildizSayisi");
+
+      function updateRankAndCounts() {
+        const earnedCount = Object.values(badges).filter(Boolean).length;
+        starEl.textContent = "★ " + stars + " Yıldız";
+        document.getElementById("kapakRozetOzet").textContent = earnedCount + " / 6 rozet";
+        document.getElementById("haritaDurum").textContent = "Kazanılan: " + earnedCount + " / 6 rozet · İstediğin durağa tıklayıp keşfet veya oyunu aç.";
+        let rank = "Meraklı Yolcu";
+        if (earnedCount >= 6) rank = "Baş Bilge (Tüm Rozetler!)";
+        else if (earnedCount >= 4) rank = "Kültür Kaşifi";
+        else if (earnedCount >= 2) rank = "Bozkır Seyyahı";
+        document.getElementById("unvanSatiri").textContent = "Unvanın: " + rank + " · Toplam " + stars + " Yıldız · " + earnedCount + " / 6 Rozet";
+      }
+
+      function grantStar(key, amount) {
+        if (earnedStarKeys.has(key)) return false;
+        earnedStarKeys.add(key);
+        stars += amount || 1;
+        updateRankAndCounts();
+        return true;
+      }
+
+      function grantBadge(key) {
+        badges[key] = true;
+        const card = document.querySelector('.deck-summary-card[data-badge="' + key + '"]');
+        if (card) {
+          card.classList.add("is-earned");
+          const em = card.querySelector("em");
+          if (em) em.textContent = "★";
+        }
+        const mapBadge = document.querySelector('[data-map-badge="' + key + '"]');
+        if (mapBadge) {
+          mapBadge.textContent = "★";
+          if (mapBadge.closest(".route-tile")) mapBadge.closest(".route-tile").classList.add("is-unlocked");
+        }
+        updateRankAndCounts();
+      }
+
+      /* === 6. Türkçe Sesli Rehber & Otomatik Tur === */
+      const storyScripts = [
+        "Merhaba! Ben Pusula Rehber. Türk dünyasının altı renkli durağını bugün seninle oynayarak keşfedeceğiz. Konuyu senin yerine ben anlatacağım; 'Maceraya Başla' ya da 'Otomatik Turu Aç' düğmesine bas!",
+        "Birinci durak: Millî ve Manevi Değerler! Otağda misafir başköşeye oturtulur, zor işler imeceyle aşılır. Hadi aşağıdaki üç durumda doğru davranışı seçip otağ ocağını yak!",
+        "İkinci durak: Önde Gelen Şahsiyetler! Kaşgarlı Mahmud'dan İbn Sina'ya, Mimar Sinan'dan Cengiz Aytmatov'a büyük isimler burada. İpuçlarını oku ve 'Ben Kimim?' bilmecelerini çöz!",
+        "Üçüncü durak: Önemli Eserler! Kimi söz olup taşlara ve destanlara yazıldı, kimi kubbe olup gökyüzüne yükseldi. Eserleri doğru rafa yerleştir ve her birinin sırrını öğren!",
+        "Dördüncü durak: Türk Mutfağı! Şimdi siniye altı ortak lezzet koyacağız. Konuğun istediği yemeği bul, hikâyesini dinle ve dev sofrayı tamamla!",
+        "Beşinci durak: Müzik Kültürü! Kopuz, bağlama, dombra, tar, ney ve def çalmaya hazır! Dokunarak seslerini duy, sonra 'Sesi Tanı!' ile kulağını test et!",
+        "Altıncı durak: Gelenekler ve 21 Mart Nevruz Şenliği! Ateşi yak, semeni filizlendir, çiçek yağdır ve boyalı yumurta düellosunda şansını dene!",
+        "Büyük finale ulaştık! Topladığın rozetlere bak, dört hızlı soruyu cevapla ve konfeti şölenini kutla!"
+      ];
+
+      let voiceOn = false;
+      let autoTourOn = false;
+      let typeTimer = null;
+      let autoTimer = null;
+      let autoTick = 0;
+      const AUTO_MS = 11500;
+
+      const btnVoice = document.getElementById("btnSesliAnlat");
+      const btnAuto = document.getElementById("btnOtoTur");
+      const mascotEl = document.getElementById("rehberMaskot");
+      const narratorTextEl = document.getElementById("anlaticiMetin");
+      const narratorTitleEl = document.getElementById("anlaticiBaslik");
+      const otoBarEl = document.getElementById("otoCubuk");
+
+      let cachedTrVoice = null;
+      function loadTrVoice() {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          const voices = window.speechSynthesis.getVoices() || [];
+          cachedTrVoice = voices.find(function (v) {
+            return (v.lang || "").toLowerCase().indexOf("tr") === 0;
+          }) || null;
+        } catch (err) { /* Yok say */ }
+      }
+      if ("speechSynthesis" in window) {
+        loadTrVoice();
+        if (typeof window.speechSynthesis.addEventListener === "function") {
+          window.speechSynthesis.addEventListener("voiceschanged", loadTrVoice);
+        }
+      }
+
+      function stopTypeAndSpeech() {
+        if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (err) { /* Yok say */ }
+        mascotEl.classList.remove("is-talking");
+      }
+
+      function stopAutoProgress() {
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+        otoBarEl.style.width = "0%";
+        autoTick = 0;
+      }
+
+      function startAutoProgress() {
+        stopAutoProgress();
+        if (!autoTourOn || !overlay.classList.contains("is-open")) return;
+        if (currentSlide >= slides.length - 1) return;
+        const stepMs = 150;
+        autoTimer = setInterval(function () {
+          autoTick += stepMs;
+          const pct = Math.min(100, (autoTick / AUTO_MS) * 100);
+          otoBarEl.style.width = pct + "%";
+          if (autoTick >= AUTO_MS) {
+            stopAutoProgress();
+            if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1, true);
+          }
+        }, stepMs);
+      }
+
+      function speakNow(text) {
+        try {
+          if (!voiceOn || !("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "tr-TR";
+          u.rate = 0.98;
+          if (!cachedTrVoice) loadTrVoice();
+          if (cachedTrVoice) u.voice = cachedTrVoice;
+          u.onstart = function () { mascotEl.classList.add("is-talking"); };
+          u.onend = function () { mascotEl.classList.remove("is-talking"); };
+          u.onerror = function () { mascotEl.classList.remove("is-talking"); };
+          window.speechSynthesis.speak(u);
+        } catch (err) {
+          mascotEl.classList.remove("is-talking");
+        }
+      }
+
+      function say(text, label, happy) {
+        stopTypeAndSpeech();
+        narratorTitleEl.textContent = label || "Pusula Rehber";
+        narratorTextEl.textContent = "";
+        if (happy) {
+          mascotEl.classList.remove("is-happy");
+          void mascotEl.offsetWidth;
+          mascotEl.classList.add("is-happy");
+        }
+        let pos = 0;
+        typeTimer = setInterval(function () {
+          pos += 2;
+          narratorTextEl.textContent = text.slice(0, pos);
+          if (pos >= text.length) {
+            clearInterval(typeTimer);
+            typeTimer = null;
+          }
+        }, 16);
+        if (voiceOn) speakNow(text);
+      }
+
+      /* === 7. Mini Oyun Verileri ve Akışları === */
+
+      /* Durak 1 — Değerler */
+      const valueScenarios = [
+        { q: "Uzak yoldan gelen yorgun bir misafir otağın kapısını çaldı. İlk ne yaparsın?", opts: [{ t: "Su ve çay ikram edip başköşeye buyur ederim.", ok: true, msg: "Harika! Misafirperverlik evin bereketini artırır." }, { t: "Kapıda bekletip önce nereden geldiğini sorarım.", ok: false, msg: "Bir daha düşün: Önce su ve çay ikram edilir, soru sonra sorulur." }] },
+        { q: "Köyde bir komşunun hasadı yağmurdan önce bitmiyor. Herkes ne yapar?", opts: [{ t: "İmeceyle omuz omuza yardım eder.", ok: true, msg: "Süper! Bir elin nesi var, iki elin sesi var!" }, { t: "Herkes sadece kendi işine bakar.", ok: false, msg: "Dayanışma ve imece ortak kültürümüzün en güçlü bağıdır!" }] },
+        { q: "Azerbaycanlı, Kazak, Kırgız ve Türk çocuklar karşılaşırsa ortak ne bulurlar?", opts: [{ t: "Ana, su, dost, güneş gibi binlerce ortak sözcük!", ok: true, msg: "Bildin! Ortak dil izi uzak mesafeleri yakın kılar." }, { t: "Hiçbir ortak sözcük bulamazlar.", ok: false, msg: "Tekrar bak: Türk lehçelerinde binlerce ortak kök sözcük yaşar!" }] }
+      ];
+      let valIdx = 0;
+      function renderValues() {
+        const sc = valueScenarios[valIdx];
+        document.getElementById("degerlerIlerleme").textContent = "Durum " + (valIdx + 1) + " / " + valueScenarios.length;
+        document.getElementById("degerlerSoru").textContent = sc.q;
+        const wrap = document.getElementById("degerlerSecenekler");
+        const fb = document.getElementById("degerlerDonut");
+        wrap.innerHTML = "";
+        sc.opts.forEach(function (opt) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice-btn";
+          b.textContent = opt.t;
+          b.addEventListener("click", function () {
+            stopAutoProgress();
+            if (opt.ok) {
+              b.classList.add("is-correct");
+              wrap.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+              fb.className = "play-feedback is-good";
+              fb.textContent = opt.msg;
+              playWin();
+              spawnFx("fxDegerler", ["#f5b342", "#d98952", "#fff0bd"], false, 16);
+              grantStar("val_" + valIdx, 1);
+              say(opt.msg, "Doğru Değer!", true);
+              if (valIdx < valueScenarios.length - 1) {
+                schedule(function () { valIdx += 1; renderValues(); }, 1350);
+              } else {
+                grantBadge("values");
+                document.getElementById("degerlerIlerleme").textContent = "Tamamlandı ★";
+              }
+            } else {
+              b.classList.add("is-wrong");
+              fb.className = "play-feedback is-retry";
+              fb.textContent = opt.msg;
+              playRetry();
+              say(opt.msg, "Küçük İpucu");
+            }
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      /* Durak 2 — Şahsiyetler */
+      const figuresData = [
+        { name: "Kaşgarlı Mahmud", info: "11. yüzyılda ilk Türkçe sözlük Divânu Lugâti't-Türk'ü ve ilk Türk dünyası haritasını hazırladı." },
+        { name: "Hoca Ahmet Yesevi", info: "Sade Türkçeyle yazdığı hikmetlerle Orta Asya'dan Anadolu'ya sevgi ekti." },
+        { name: "Yunus Emre", info: "'Yaratılanı severiz, yaratandan ötürü' diyerek duru Türkçeyi şiirin zirvesine taşıdı." },
+        { name: "Ali Şir Nevai", info: "15. yüzyılda Çağatay Türkçesini sanat dili yaptı ve Türkçenin gücünü savundu." },
+        { name: "Farabi", info: "Felsefe, mantık, gökbilim ve müzikteki çalışmalarıyla 'İkinci Öğretmen' diye anıldı." },
+        { name: "İbn Sina", info: "El-Kânûn fi't-Tıb adlı tıp kitabı yüzyıllarca hem Doğu'da hem Avrupa'da okutuldu." },
+        { name: "Biruni", info: "Dünya'nın yarıçapını şaşırtıcı bir doğrulukla hesaplayan büyük gökbilimcidir." },
+        { name: "Mimar Sinan", info: "Selimiye Camii başta olmak üzere mühendislik harikası yapılar veren başmimardır." },
+        { name: "Cengiz Aytmatov", info: "Bozkır efsanelerini modern romanla birleştirip Beyaz Gemi ve Gün Olur Asra Bedel'i yazdı." }
+      ];
+      const figRiddles = [
+        { q: "“7.500'den fazla Türkçe sözcük ve ilk haritayı aynı kitapta topladım. Ben kimim?”", hint: "Divânu Lugâti't-Türk'ün yazarı!", ans: "Kaşgarlı Mahmud", opts: ["Kaşgarlı Mahmud", "Mimar Sinan", "Yunus Emre"] },
+        { q: "“Tıp kitabım yüzyıllarca Avrupa üniversitelerinde ders kitabı olarak okutuldu!”", hint: "18 yaşında ünlü bir hekimdi.", ans: "İbn Sina", opts: ["Biruni", "İbn Sina", "Farabi"] },
+        { q: "“Dünya'nın yarıçapını dağ yüksekliği ve ufuk açısıyla hesapladım. Ben kimim?”", hint: "Gökbilim ve coğrafya bilgini.", ans: "Biruni", opts: ["Ali Şir Nevai", "Biruni", "Cengiz Aytmatov"] },
+        { q: "“80'li yaşlarımda yaptığım Edirne'deki Selimiye benim ustalık eserimdir!”", hint: "Osmanlı'nın başmimarı.", ans: "Mimar Sinan", opts: ["Hoca Ahmet Yesevi", "Farabi", "Mimar Sinan"] },
+        { q: "“Kırgız bozkırlarının Beyaz Gemi'sini bütün dünyaya okuttum!”", hint: "20. yüzyılın büyük yazarı.", ans: "Cengiz Aytmatov", opts: ["Cengiz Aytmatov", "Kaşgarlı Mahmud", "İbn Sina"] }
+      ];
+      let figIdx = 0;
+
+      function renderFigAtlas() {
+        const atlas = document.getElementById("sahsiyetAtlas");
+        atlas.innerHTML = "";
+        figuresData.forEach(function (f) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mini-chip";
+          btn.textContent = f.name;
+          btn.addEventListener("click", function () {
+            stopAutoProgress();
+            btn.classList.add("is-seen");
+            const fb = document.getElementById("sahsiyetDonut");
+            fb.className = "play-feedback is-good";
+            fb.textContent = f.name + ": " + f.info;
+            playTap();
+            say(f.name + ". " + f.info, "Şahsiyet Kartı", true);
+          });
+          atlas.appendChild(btn);
+        });
+      }
+      function renderFigRiddle() {
+        const r = figRiddles[figIdx];
+        document.getElementById("sahsiyetIlerleme").textContent = "Bilmece " + (figIdx + 1) + " / " + figRiddles.length;
+        document.getElementById("sahsiyetSoru").textContent = r.q;
+        const wrap = document.getElementById("sahsiyetSecenekler");
+        const fb = document.getElementById("sahsiyetDonut");
+        wrap.innerHTML = "";
+        r.opts.forEach(function (name) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice-btn";
+          b.textContent = name;
+          b.addEventListener("click", function () {
+            stopAutoProgress();
+            if (name === r.ans) {
+              b.classList.add("is-correct");
+              wrap.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+              const found = figuresData.find(function (x) { return x.name === name; });
+              const msg = "Bildin! " + name + " — " + (found ? found.info : "");
+              fb.className = "play-feedback is-good";
+              fb.textContent = msg;
+              playWin();
+              spawnFx("fxSahsiyetler", ["#6fd0d4", "#e8c87e", "#fff"], false, 16);
+              grantStar("fig_" + figIdx, 1);
+              say(msg, "Doğru Tahmin!", true);
+              if (figIdx < figRiddles.length - 1) {
+                schedule(function () { figIdx += 1; renderFigRiddle(); }, 1500);
+              } else {
+                grantBadge("figures");
+                document.getElementById("sahsiyetIlerleme").textContent = "Tamamlandı ★";
+              }
+            } else {
+              b.classList.add("is-wrong");
+              b.disabled = true;
+              fb.className = "play-feedback is-retry";
+              fb.textContent = "Olmadı! İstersen 'İpucu Ver' düğmesine bas!";
+              playRetry();
+            }
+          });
+          wrap.appendChild(b);
+        });
+      }
+      document.getElementById("btnIpucuAl").addEventListener("click", function () {
+        stopAutoProgress();
+        const fb = document.getElementById("sahsiyetDonut");
+        fb.className = "play-feedback";
+        fb.textContent = "İpucu: " + figRiddles[figIdx].hint;
+        playTap();
+        say("İpucu geliyor! " + figRiddles[figIdx].hint, "İpucu");
+      });
+
+      /* Durak 3 — Eserler */
+      const worksData = [
+        { name: "Orhun Yazıtları", hint: "8. yüzyılda taşlara kazınmış ilk yazılı belgeler (Moğolistan)", cat: "sozlu", fact: "Eski Türk alfabesiyle yazılmış ve 1893'te çözülmüştür!" },
+        { name: "Registan Meydanı", hint: "Semerkant'ta turkuaz çinili üç görkemli medrese", cat: "mimari", fact: "Tillakari Medresesi'nin kubbesi altın varakla süslüdür!" },
+        { name: "Kutadgu Bilig", hint: "Yusuf Has Hacib'in 'mutluluk veren bilgi' eseri", cat: "sozlu", fact: "Dört ana karakteri adalet, mutluluk, akıl ve kanaati temsil eder." },
+        { name: "Selimiye Camii", hint: "Edirne'de Mimar Sinan'ın ustalık eseri", cat: "mimari", fact: "Minarelerinde üç ayrı yol birbirini görmeden yukarı çıkar!" },
+        { name: "Dede Korkut", hint: "Oğuzların bilgeliğini anlatan on iki destansı hikâye", cat: "sozlu", fact: "Sözlü gelenekten yazıya geçen en güçlü kültür köprüsüdür." },
+        { name: "Mostar Köprüsü", hint: "Neretva Nehri üzerinde tek kemerli taş köprü", cat: "mimari", fact: "1566'dan beri iki yakayı zarif bir yayla birleştirir." },
+        { name: "Manas Destanı", hint: "Kırgız halkının özgürlük ve birlik destanı", cat: "sozlu", fact: "Yüz binlerce dizeyle dünyanın en uzun destanlarındandır!" },
+        { name: "Ahmet Yesevi Türbesi", hint: "Kazakistan Türkistan'daki dev çini külliye", cat: "mimari", fact: "İçinde iki tonluk bronz Taykazan bulunur." }
+      ];
+      let workIdx = 0;
+      function renderWorkGame() {
+        document.getElementById("eserIlerleme").textContent = workIdx + " / " + worksData.length;
+        const bS = document.getElementById("btnRafSozlu");
+        const bM = document.getElementById("btnRafMimari");
+        if (workIdx >= worksData.length) {
+          document.getElementById("eserAd").textContent = "Tüm Eserler Raflarda!";
+          document.getElementById("eserIpucu").textContent = "8 başyapıtın hepsini doğru sınıflandırdın. Müze hazır!";
+          bS.disabled = true; bM.disabled = true;
+          grantBadge("works");
+          return;
+        }
+        bS.disabled = false; bM.disabled = false;
+        document.getElementById("eserAd").textContent = worksData[workIdx].name;
+        document.getElementById("eserIpucu").textContent = worksData[workIdx].hint;
+      }
+      document.querySelectorAll(".sort-bin-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          stopAutoProgress();
+          if (workIdx >= worksData.length) return;
+          const chosen = btn.getAttribute("data-bin");
+          const cur = worksData[workIdx];
+          const fb = document.getElementById("eserDonut");
+          if (chosen === cur.cat) {
+            const tag = document.createElement("span");
+            tag.className = "shelf-tag";
+            tag.textContent = cur.name;
+            document.getElementById(chosen === "sozlu" ? "rafSozlu" : "rafMimari").appendChild(tag);
+            const msg = "Doğru! " + cur.name + " — " + cur.fact;
+            fb.className = "play-feedback is-good";
+            fb.textContent = msg;
+            playWin();
+            spawnFx("fxEserler", ["#f2d68d", "#d9a12d", "#fff"], false, 14);
+            grantStar("work_" + workIdx, 1);
+            say(msg, "Müze Rafı Tamam!", true);
+            workIdx += 1;
+            renderWorkGame();
+          } else {
+            fb.className = "play-feedback is-retry";
+            fb.textContent = "Küçük ipucu: " + cur.name + " bir yazı/destan mı yoksa bir yapı mı?";
+            playRetry();
+          }
+        });
+      });
+
+      /* Durak 4 — Mutfak (Konuk Siparişli Sini Oyunu) */
+      const dishes = [
+        { id: "manti", label: "Mantı", order: "Konuğun hamur işi ve sarımsaklı yoğurt istiyor!", msg: "Anadolu'da minik bohçalarla, Orta Asya'da buharda pişen ortak lezzettir." },
+        { id: "pilav", label: "Özbek Pilavı", order: "Düğün kazanında havuç ve etle demlenen ana yemek hangisi?", msg: "Kazanlarda pişen Özbek pilavı UNESCO kültür mirası listesinde!" },
+        { id: "lavas", label: "Tandır Lavaş", order: "Tandır duvarına yapıştırılan sıcacık ekmek hangisi?", msg: "Uzun süre saklanabilir; mis gibi kokusuyla sofraları birleştirir." },
+        { id: "cay", label: "Çay ve Piyale", order: "Konuğun sohbetin yanında sıcak bir içecek bekliyor!", msg: "İnce belli bardakta da piyale kâsesinde de gönül ısıtır." },
+        { id: "ayran", label: "Yoğurt / Ayran", order: "Yaz günü ferahlatan bozkır süt lezzeti hangisi?", msg: "'Yoğurt' sözcüğü Türkçeden bütün dünyaya yayılmıştır!" },
+        { id: "tatli", label: "Bayram Tatlısı", order: "Kapanışta ağızları tatlandıracak ikram hangisi?", msg: "Baklava, şekerbura, şekerpare ve helva bayramların neşesidir!" }
+      ];
+      let dishIdx = 0;
+      const placedDishes = new Set();
+      function renderKitchen() {
+        document.getElementById("mutfakIlerleme").textContent = placedDishes.size + " / " + dishes.length;
+        const prompt = document.getElementById("mutfakGorev");
+        prompt.textContent = dishIdx < dishes.length ? ("Sipariş " + (dishIdx + 1) + "/6: " + dishes[dishIdx].order) : "Bütün siparişler tamamlandı! Afiyet olsun!";
+        const picker = document.getElementById("yemekSecici");
+        picker.innerHTML = "";
+        dishes.forEach(function (d) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dish-btn" + (placedDishes.has(d.id) ? " is-placed" : "");
+          btn.textContent = d.label;
+          btn.addEventListener("click", function () {
+            stopAutoProgress();
+            const fb = document.getElementById("mutfakDonut");
+            if (placedDishes.has(d.id)) {
+              fb.className = "play-feedback is-good";
+              fb.textContent = d.label + ": " + d.msg;
+              playTap();
+              return;
+            }
+            if (dishIdx < dishes.length && dishes[dishIdx].id === d.id) {
+              const tray = document.getElementById("sofraTepsisi");
+              if (placedDishes.size === 0) tray.innerHTML = "";
+              placedDishes.add(d.id);
+              const chip = document.createElement("span");
+              chip.className = "tray-dish";
+              chip.textContent = d.label;
+              tray.appendChild(chip);
+              playWin();
+              spawnFx("fxMutfak", ["#a6c4f0", "#f2d68a", "#fff"], false, 14);
+              grantStar("dish_" + d.id, 1);
+              fb.className = "play-feedback is-good";
+              fb.textContent = "Harika servis! " + d.label + ": " + d.msg;
+              say(d.label + ". " + d.msg, "Usta Aşçı!", true);
+              dishIdx += 1;
+              if (dishIdx >= dishes.length) {
+                grantBadge("cuisine");
+                say("Bütün siparişler hazır! Altı ortak lezzeti de siniye dizdin, afiyet olsun!", "Sofra Hazır!", true);
+              }
+              renderKitchen();
+            } else {
+              fb.className = "play-feedback is-retry";
+              fb.textContent = "Konuğun başka bir lezzet bekliyor! Yukarıdaki siparişe tekrar bak.";
+              playRetry();
+            }
+          });
+          picker.appendChild(btn);
+        });
+      }
+
+      /* Durak 5 — Müzik Atölyesi + Sesi Tanı Oyunu */
+      const instData = [
+        {
+          id: "kopuz", name: "Kopuz", sub: "Eski destan sazı",
+          clue: "Derin, kalın ve uzun yankılı eski destan tınısı!",
+          msg: "Eski Türk destanlarının vazgeçilmez telli sazıdır; bağlamanın atası sayılır.",
+          icon: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M19 4 C23 4 24 8 22 10 L20 11 L20 18 L18 18 L18 8 Z" fill="#a87338"/><ellipse cx="19" cy="27" rx="9" ry="11" fill="#8f4c1e" stroke="#e5c185" stroke-width="1.4"/><line x1="19" y1="8" x2="19" y2="30" stroke="#fff" stroke-width="1"/></svg>'
+        },
+        {
+          id: "baglama", name: "Bağlama", sub: "Tezeneli saz",
+          clue: "Beş notalı hızlı ve parlak Anadolu tezene vuruşu!",
+          msg: "Ozanların ve âşıkların duygularını taşıyan en sevilen sazımızdır.",
+          icon: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g transform="translate(20,20) rotate(28)"><rect x="-1.5" y="-17" width="3" height="19" fill="#c79557"/><path d="M0 0 C-7 3 -8 13 0 15 C8 13 7 3 0 0 Z" fill="#b4692c" stroke="#ebd09a" stroke-width="1.2"/><line x1="0" y1="-16" x2="0" y2="10" stroke="#fff" stroke-width="0.9"/></g></svg>'
+        },
+        {
+          id: "dombra", name: "Dombra", sub: "İki telli bozkır sesi",
+          clue: "İki telli, hızlı bozkır atı dörtnalı gibi ritmik tını!",
+          msg: "Kazakistan'da iki telle bozkır atlarının koşuşunu bile canlandırır.",
+          icon: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g transform="translate(20,20) rotate(-25)"><rect x="-1.3" y="-17" width="2.6" height="18" fill="#c79557"/><polygon points="0,0 -8,9 -5,15 5,15 8,9" fill="#9c5522" stroke="#ecd09a" stroke-width="1.2"/><line x1="-0.8" y1="-15" x2="-0.8" y2="12" stroke="#fff" stroke-width="0.8"/><line x1="0.8" y1="-15" x2="0.8" y2="12" stroke="#fff" stroke-width="0.8"/></g></svg>'
+        },
+        {
+          id: "tar", name: "Tar / Kamança", sub: "Kafkasya makam sesi",
+          clue: "Uzayan, kayan ve kıvrımlı yaylı makam ezgisi!",
+          msg: "Azerbaycan ve Kafkasya makam musikisinin parlak telli ve yaylı çalgılarıdır.",
+          icon: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g transform="translate(18,20) rotate(12)"><rect x="-1.4" y="-16" width="2.8" height="15" fill="#c79557"/><circle cx="0" cy="3" r="5" fill="#a85e24" stroke="#f0d399" stroke-width="1.2"/><circle cx="0" cy="11" r="6" fill="#a85e24" stroke="#f0d399" stroke-width="1.2"/></g><line x1="28" y1="6" x2="32" y2="33" stroke="#8a6234" stroke-width="2" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: "ney", name: "Ney", sub: "Kamış nefesli",
+          clue: "Yumuşak üfleme ve nefes sesli huzurlu kamış tınısı!",
+          msg: "Dingin ve huzurlu sesiyle gönüllere dokunan kamış üflemeli çalgıdır.",
+          icon: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g transform="translate(20,20) rotate(-32)"><rect x="-2.6" y="-17" width="5.2" height="34" rx="2" fill="#e6c478" stroke="#8f6326" stroke-width="1"/><circle cx="0" cy="-4" r="1" fill="#3b260c"/><circle cx="0" cy="2" r="1" fill="#3b260c"/><circle cx="0" cy="8" r="1" fill="#3b260c"/></g></svg>'
+        },
+        {
+          id: "def", name: "Def", sub: "Ritim çalgısı",
+          clue: "Derin 'düm' vuruşu ve kenar zillerinin şıngırtısı!",
+          msg: "Düğün ve halk oyunlarında tempoyu tutan halkalı çerçeve davuldur.",
+          icon: '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="13" fill="#efe2c6" stroke="#c8903e" stroke-width="3"/><g fill="#f7d57c" stroke="#8a5a18" stroke-width="0.6"><circle cx="20" cy="7" r="2"/><circle cx="20" cy="33" r="2"/><circle cx="7" cy="20" r="2"/><circle cx="33" cy="20" r="2"/></g></svg>'
+        }
+      ];
+      const heardInst = new Set();
+      let mysteryInstId = null;
+      let selectedInstId = "baglama";
+
+      function updateMiniEzgiLabel() {
+        const btn = document.getElementById("btnMiniEzgi");
+        const found = instData.find(function (x) { return x.id === selectedInstId; });
+        if (btn && found) btn.textContent = "Mini Ezgi: " + found.name;
+      }
+
+      function highlightSvgInst(instId) {
+        document.querySelectorAll("#gorselMuzik .inst-svg-tile").forEach(function (tile) {
+          tile.classList.toggle("is-lit", !!instId && tile.getAttribute("data-inst-card") === instId);
+        });
+      }
+
+      function clearInstBtnStates() {
+        document.querySelectorAll("#calgiIzgara .inst-btn").forEach(function (b) {
+          b.classList.remove("is-playing", "is-correct", "is-wrong");
+        });
+      }
+
+      function triggerInstChoice(inst, btn) {
+        stopAutoProgress();
+        if (btn) btn.blur();
+        const fb = document.getElementById("muzikDonut");
+        const vis = document.getElementById("gorselMuzik");
+        const replayBtn = document.getElementById("btnTekrarCal");
+        vis.classList.add("is-rippling");
+        setTimeout(function () { vis.classList.remove("is-rippling"); }, 480);
+        if (mysteryInstId) {
+          if (inst.id === mysteryInstId) {
+            clearInstBtnStates();
+            if (btn) btn.classList.add("is-correct");
+            highlightSvgInst(inst.id);
+            selectedInstId = inst.id;
+            updateMiniEzgiLabel();
+            mysteryInstId = null;
+            replayBtn.style.display = "none";
+            playWin();
+            spawnFx("fxMuzik", ["#9be0be", "#e5c57e", "#fff"], false, 18);
+            fb.className = "play-feedback is-good";
+            fb.textContent = "Harika kulak! Doğru bildin: " + inst.name + " — " + inst.clue;
+            grantStar("mus_ear", 2);
+            grantBadge("music");
+            say("Bravo! Doğru çalgıyı sesinden tanıdın: " + inst.name, "Müzik Ustası!", true);
+          } else {
+            if (btn) btn.classList.add("is-wrong");
+            highlightSvgInst(inst.id);
+            playInstSound(inst.id);
+            fb.className = "play-feedback is-retry";
+            const hidden = instData.find(function (x) { return x.id === mysteryInstId; });
+            fb.textContent = "Tıkladığın " + inst.name + " idi. İpucu: " + (hidden ? hidden.clue : "") + " 'Tekrar Dinlet' ile tekrar dene!";
+          }
+          return;
+        }
+        selectedInstId = inst.id;
+        updateMiniEzgiLabel();
+        clearInstBtnStates();
+        if (btn) btn.classList.add("is-playing");
+        highlightSvgInst(inst.id);
+        playInstSound(inst.id);
+        spawnFx("fxMuzik", ["#9be0be", "#e5c57e", "#fff"], false, 10);
+        fb.className = "play-feedback is-good";
+        fb.textContent = inst.name + ": " + inst.msg;
+        heardInst.add(inst.id);
+        if (heardInst.size >= 3) {
+          grantStar("mus_3", 1);
+          grantBadge("music");
+        }
+        say(inst.name + ". " + inst.msg, "Çalgı Atölyesi", true);
+      }
+
+      function renderMusic() {
+        const grid = document.getElementById("calgiIzgara");
+        grid.innerHTML = "";
+        instData.forEach(function (inst) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "inst-btn";
+          btn.setAttribute("data-inst-btn", inst.id);
+          btn.innerHTML = inst.icon + "<strong>" + inst.name + "</strong><span>" + inst.sub + "</span>";
+          btn.addEventListener("click", function () { triggerInstChoice(inst, btn); });
+          grid.appendChild(btn);
+        });
+        document.querySelectorAll("#gorselMuzik .inst-svg-tile").forEach(function (tile) {
+          if (tile.getAttribute("data-bound")) return;
+          tile.setAttribute("data-bound", "1");
+          tile.addEventListener("click", function () {
+            const id = tile.getAttribute("data-inst-card");
+            const inst = instData.find(function (x) { return x.id === id; });
+            const btn = document.querySelector('#calgiIzgara .inst-btn[data-inst-btn="' + id + '"]');
+            if (inst) triggerInstChoice(inst, btn);
+          });
+        });
+        updateMiniEzgiLabel();
+      }
+      document.getElementById("btnMiniEzgi").addEventListener("click", function () {
+        stopAutoProgress();
+        stopTypeAndSpeech();
+        clearMusicTimers();
+        mysteryInstId = null;
+        document.getElementById("btnTekrarCal").style.display = "none";
+        const inst = instData.find(function (x) { return x.id === selectedInstId; }) || instData[1];
+        clearInstBtnStates();
+        const activeBtn = document.querySelector('#calgiIzgara .inst-btn[data-inst-btn="' + inst.id + '"]');
+        if (activeBtn) activeBtn.classList.add("is-playing");
+        highlightSvgInst(inst.id);
+        const vis = document.getElementById("gorselMuzik");
+        vis.classList.add("is-rippling");
+        const durMs = playInstMelody(inst.id);
+        scheduleMusic(function () { vis.classList.remove("is-rippling"); }, durMs);
+        spawnFx("fxMuzik", ["#9be0be", "#e5c57e", "#fff"], false, 16);
+        grantStar("mus_melody", 1);
+        const fb = document.getElementById("muzikDonut");
+        fb.className = "play-feedback is-good";
+        fb.textContent = "♪ " + inst.name + " gerçek ezgisi çalıyor! (" + inst.clue + ") Başka çalgı için önce ona dokun.";
+      });
+      document.getElementById("btnSesiTani").addEventListener("click", function () {
+        stopAutoProgress();
+        stopTypeAndSpeech();
+        clearInstBtnStates();
+        highlightSvgInst(null);
+        const pick = instData[Math.floor(Math.random() * instData.length)];
+        mysteryInstId = pick.id;
+        document.getElementById("btnTekrarCal").style.display = "inline-flex";
+        playInstSound(pick.id);
+        const fb = document.getElementById("muzikDonut");
+        fb.className = "play-feedback";
+        fb.textContent = "Kulak Testi: Az önce hangi çalgı çaldı? İpucu: " + pick.clue;
+      });
+      document.getElementById("btnTekrarCal").addEventListener("click", function () {
+        if (!mysteryInstId) return;
+        stopTypeAndSpeech();
+        playInstSound(mysteryInstId);
+      });
+
+      /* Durak 6 — Nevruz Şenliği ve Yumurta Düellosu */
+      const trads = [
+        { id: "ates", title: "Nevruz Ateşini Yak", sub: "21 Mart · Arınma", msg: "Nevruz ateşi parladı! Eski yılın ağırlıkları geride kaldı, yeni gün neşeyle başladı!" },
+        { id: "semeni", title: "Semeni Yeşert", sub: "Bolluk ve bereket", msg: "Kırmızı kurdeleli buğday filizleri (semeni) baharın bereketini simgeler!" },
+        { id: "hidirellez", title: "Hıdırellez Dileği", sub: "5–6 Mayıs · Bahar", msg: "Gül ağacı altına güzel dilekler bırakılır, bahar şenlikle karşılanır!" },
+        { id: "oyunlar", title: "Oyun Meydanı", sub: "Mangala, aşık, güreş", msg: "Mangala zekâyı, aşık oyunu çevikliği, cirit ve güreş dostluğu güçlendirir!" }
+      ];
+      const doneTrads = new Set();
+      function renderTraditions() {
+        document.getElementById("gelenekIlerleme").textContent = doneTrads.size + " / " + trads.length;
+        const grid = document.getElementById("gelenekSecici");
+        grid.innerHTML = "";
+        trads.forEach(function (t) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "trad-btn" + (doneTrads.has(t.id) ? " is-done" : "");
+          btn.innerHTML = "<strong>" + t.title + "</strong><span>" + t.sub + "</span>";
+          btn.addEventListener("click", function () {
+            stopAutoProgress();
+            btn.classList.add("is-done");
+            const vis = document.getElementById("gorselGelenek");
+            if (t.id === "ates") {
+              vis.classList.add("is-flaring");
+              setTimeout(function () { vis.classList.remove("is-flaring"); }, 900);
+              spawnFx("fxGelenek", ["#ffcf66", "#ff7a33", "#fff0b5"], false, 20);
+            } else {
+              spawnFx("fxGelenek", ["#f9a8d4", "#86efac", "#fde047", "#fff"], true, 18);
+            }
+            playWin();
+            const fb = document.getElementById("gelenekDonut");
+            fb.className = "play-feedback is-good";
+            fb.textContent = t.msg;
+            if (!doneTrads.has(t.id)) {
+              doneTrads.add(t.id);
+              grantStar("trad_" + t.id, 1);
+            }
+            document.getElementById("gelenekIlerleme").textContent = doneTrads.size + " / " + trads.length;
+            if (doneTrads.size >= trads.length) grantBadge("traditions");
+            say(t.msg, "Nevruz Şenliği!", true);
+          });
+          grid.appendChild(btn);
+        });
+      }
+      document.querySelectorAll(".egg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          stopAutoProgress();
+          const mine = btn.getAttribute("data-egg");
+          const rivals = ["Mavi", "Turuncu", "Beyaz"];
+          const opp = rivals[Math.floor(Math.random() * rivals.length)];
+          const won = Math.random() > 0.3;
+          playTone(760, 0.1, "triangle", 0.16, 400);
+          spawnFx("fxGelenek", ["#ffd77a", "#f06a5c", "#50b878"], false, 14);
+          const fb = document.getElementById("gelenekDonut");
+          fb.className = "play-feedback is-good";
+          fb.textContent = won
+            ? "ÇAT! " + mine + " yumurtan " + opp + " yumurtayı yendi! Bahar şansı seninle!"
+            : "ÇAT! " + opp + " yumurta bu turdaydı — bir daha tokuştur!";
+          if (won) grantStar("egg_win", 1);
+        });
+      });
+
+      /* Durak 8 — Final Hatırlama Soruları */
+      const finalQs = [
+        { q: "Kaşgarlı Mahmud'un ilk kapsamlı Türkçe sözlüğünün adı nedir?", ans: "Divânu Lugâti't-Türk", opts: ["Divânu Lugâti't-Türk", "Manas Destanı", "Beyaz Gemi"] },
+        { q: "Mimar Sinan'ın 'ustalık eserim' dediği Edirne'deki başyapıt hangisidir?", ans: "Selimiye Camii", opts: ["Registan", "Selimiye Camii", "Mostar Köprüsü"] },
+        { q: "21 Mart'ta gece ile gündüzün eşitlendiği bahar bayramı hangisidir?", ans: "Nevruz", opts: ["Nevruz", "İmece", "Tandır"] },
+        { q: "Aşağıdakilerden hangisi Türk dünyasında kullanılan geleneksel bir çalgıdır?", ans: "Dombra", opts: ["Semeni", "Lavaş", "Dombra"] }
+      ];
+      let finalIdx = 0;
+      function renderFinal() {
+        const fq = finalQs[finalIdx];
+        document.getElementById("finalIlerleme").textContent = "Soru " + (finalIdx + 1) + " / " + finalQs.length;
+        document.getElementById("finalSoru").textContent = fq.q;
+        const wrap = document.getElementById("finalSecenekler");
+        const fb = document.getElementById("finalDonut");
+        wrap.innerHTML = "";
+        fq.opts.forEach(function (opt) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice-btn";
+          b.textContent = opt;
+          b.addEventListener("click", function () {
+            if (opt === fq.ans) {
+              b.classList.add("is-correct");
+              wrap.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+              playWin();
+              grantStar("fin_" + finalIdx, 2);
+              if (finalIdx < finalQs.length - 1) {
+                fb.className = "play-feedback is-good";
+                fb.textContent = "Doğru! " + fq.ans + ". Sıradaki soru geliyor!";
+                schedule(function () { finalIdx += 1; renderFinal(); }, 1050);
+              } else {
+                fb.className = "play-feedback is-good";
+                fb.textContent = "Harikasın! Bütün final sorularını tamamladın ve toplam " + stars + " yıldız kazandın!";
+                document.getElementById("finalIlerleme").textContent = "Tebrikler ★";
+                spawnFx("genelEfekt", ["#a9442e", "#0f767f", "#d9a12d", "#3b73c4", "#389b6e", "#6d65c9"], true, 36);
+                say("Muhteşem! Türk dünyasının ortak kültür mirasını oynayarak tamamladın! Tebrikler!", "Büyük Final!", true);
+              }
+            } else {
+              b.classList.add("is-wrong");
+              b.disabled = true;
+              fb.className = "play-feedback is-retry";
+              fb.textContent = "Az kaldı, diğer seçeneğe bak!";
+              playRetry();
+            }
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      /* === 8. Tam Ekran Sunum Yöneticisi === */
+      const overlay = document.getElementById("sunumEkrani");
+      const slides = Array.from(overlay.querySelectorAll(".deck-slide"));
+      const dotsWrap = document.getElementById("slaytNoktalari");
+      const btnPrev = document.getElementById("btnOnceki");
+      const btnNext = document.getElementById("btnSonraki");
+      const countEl = document.getElementById("slaytSayisi");
+      const accentLine = document.getElementById("slaytRenkCizgisi");
+      const slideColors = slides.map(function (s) { return s.getAttribute("data-color") || "#1c1917"; });
+      let currentSlide = 0;
+
+      slides.forEach(function (_, idx) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "deck-dot";
+        dot.style.setProperty("--dot-color", slideColors[idx]);
+        dot.setAttribute("aria-label", idx + 1 + ". aşamaya git");
+        dot.addEventListener("click", function () { goToSlide(idx, true); });
+        dotsWrap.appendChild(dot);
+      });
+      const dots = Array.from(dotsWrap.querySelectorAll(".deck-dot"));
+
+      function goToSlide(index, shouldSay) {
+        clearPending();
+        clearMusicTimers();
+        stopAutoProgress();
+        const prev = currentSlide;
+        currentSlide = Math.max(0, Math.min(slides.length - 1, index));
+        if (currentSlide !== 5 && prev === 5) {
+          mysteryInstId = null;
+          const rb = document.getElementById("btnTekrarCal");
+          if (rb) rb.style.display = "none";
+          clearInstBtnStates();
+          highlightSvgInst(null);
+        }
+        const isBack = currentSlide < prev;
+        slides.forEach(function (s, i) {
+          s.classList.remove("dir-prev");
+          const active = i === currentSlide;
+          s.classList.toggle("is-active", active);
+          if (active && isBack) s.classList.add("dir-prev");
+        });
+        dots.forEach(function (d, i) { d.classList.toggle("is-active", i === currentSlide); });
+        countEl.textContent = "Aşama " + (currentSlide + 1) + " / " + slides.length;
+        accentLine.style.setProperty("--slide-accent", slideColors[currentSlide]);
+        overlay.style.setProperty("--slide-accent", slideColors[currentSlide]);
+        btnPrev.disabled = currentSlide === 0;
+        btnNext.disabled = currentSlide === slides.length - 1;
+        document.getElementById("sunumSahne").scrollTop = 0;
+        if (shouldSay !== false) say(storyScripts[currentSlide], slides[currentSlide].getAttribute("data-title"));
+        if (autoTourOn) startAutoProgress();
+      }
+
+      function resetAll() {
+        clearPending();
+        clearMusicTimers();
+        stopAutoProgress();
+        valIdx = 0; figIdx = 0; workIdx = 0; dishIdx = 0; finalIdx = 0; mysteryInstId = null;
+        const rb = document.getElementById("btnTekrarCal");
+        if (rb) rb.style.display = "none";
+        clearInstBtnStates();
+        highlightSvgInst(null);
+        stars = 0; earnedStarKeys.clear();
+        placedDishes.clear(); heardInst.clear(); doneTrads.clear();
+        Object.keys(badges).forEach(function (k) { badges[k] = false; });
+        document.querySelectorAll(".deck-summary-card").forEach(function (c) {
+          c.classList.remove("is-earned");
+          const em = c.querySelector("em"); if (em) em.textContent = "○";
+        });
+        document.querySelectorAll("[data-map-badge]").forEach(function (m) {
+          m.textContent = "○";
+          if (m.closest(".route-tile")) m.closest(".route-tile").classList.remove("is-unlocked");
+        });
+        document.getElementById("rafSozlu").innerHTML = "";
+        document.getElementById("rafMimari").innerHTML = "";
+        document.getElementById("sofraTepsisi").innerHTML = '<span class="tray-empty-hint">Siparişe uygun lezzete dokun ve siniye koy!</span>';
+        document.getElementById("degerlerDonut").className = "play-feedback";
+        document.getElementById("degerlerDonut").textContent = "Doğru seçimi yap ve otağ ocağını daha parlak yak!";
+        document.getElementById("sahsiyetDonut").className = "play-feedback";
+        document.getElementById("sahsiyetDonut").textContent = "İpucunu oku, merak edersen alttaki isimlere de tıkla!";
+        document.getElementById("eserDonut").className = "play-feedback";
+        document.getElementById("eserDonut").textContent = "Sence bu eser bir kitap/destan mı yoksa bir yapı mı?";
+        document.getElementById("mutfakDonut").className = "play-feedback";
+        document.getElementById("mutfakDonut").textContent = "Altı lezzetin tamamını doğru sırayla sofraya yerleştir!";
+        document.getElementById("muzikDonut").className = "play-feedback";
+        document.getElementById("muzikDonut").textContent = "Bir çalgıya dokunarak sesini duy ya da 'Sesi Tanı!' ile kulağını sına!";
+        document.getElementById("gelenekDonut").className = "play-feedback";
+        document.getElementById("gelenekDonut").textContent = "Nevruz ateşini yak, çiçekleri açtır ve yumurtanı tokuştur!";
+        document.getElementById("finalDonut").className = "play-feedback";
+        document.getElementById("finalDonut").textContent = "Son soruları bilip konfeti şölenini başlat!";
+        renderValues(); renderFigAtlas(); renderFigRiddle(); renderWorkGame();
+        renderKitchen(); renderMusic(); renderTraditions(); renderFinal();
+        updateRankAndCounts();
+      }
+
+      const sectionLabels = {
+        degerler: "Değerler",
+        sahsiyetler: "Şahsiyetler",
+        eserler: "Eserler",
+        mutfak: "Mutfak",
+        muzik: "Müzik",
+        gelenekler: "Gelenekler"
+      };
+      let returnScrollY = 0;
+      let returnSectionId = null;
+
+      function updateReturnButtons() {
+        const closeBtn = document.getElementById("btnSunumKapat");
+        const footerBackBtn = document.getElementById("btnSergiyeDon");
+        const label = returnSectionId && sectionLabels[returnSectionId]
+          ? "← " + sectionLabels[returnSectionId] + " Konusuna Dön"
+          : "← Kaldığın Yere Dön";
+        if (closeBtn) closeBtn.textContent = label;
+        if (footerBackBtn) footerBackBtn.textContent = returnSectionId && sectionLabels[returnSectionId]
+          ? "← " + sectionLabels[returnSectionId] + " Konusuna Dön"
+          : "Sergi Sayfasına Dön";
+      }
+
+      function scrollInstantTo(y) {
+        const safeY = Math.max(0, y || 0);
+        try {
+          window.scrollTo({ top: safeY, left: 0, behavior: "instant" });
+        } catch (err) {
+          const prev = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = "auto";
+          window.scrollTo(0, safeY);
+          document.documentElement.style.scrollBehavior = prev;
+        }
+      }
+
+      function openDeck(idx, enableAuto, sourceEl) {
+        if (!overlay.classList.contains("is-open")) {
+          returnScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+          const chapter = sourceEl && sourceEl.closest ? sourceEl.closest("section.chapter[id]") : null;
+          returnSectionId = chapter ? chapter.id : null;
+          document.body.style.top = "-" + returnScrollY + "px";
+        }
+        overlay.classList.add("is-open");
+        document.body.classList.add("is-presenting");
+        updateReturnButtons();
+        if (enableAuto) {
+          autoTourOn = true;
+          btnAuto.classList.add("is-on");
+          btnAuto.textContent = "Oto-Tur: Açık";
+          voiceOn = true;
+          btnVoice.classList.add("is-on");
+          btnVoice.textContent = "Ses: Açık";
+        }
+        goToSlide(typeof idx === "number" ? idx : 0, true);
+      }
+
+      function closeDeck() {
+        clearPending();
+        clearMusicTimers();
+        stopAutoProgress();
+        stopTypeAndSpeech();
+        const targetY = returnScrollY;
+        const targetSectionId = returnSectionId;
+        overlay.classList.remove("is-open");
+        document.body.classList.remove("is-presenting");
+        document.body.style.top = "";
+        scrollInstantTo(targetY);
+        requestAnimationFrame(function () {
+          scrollInstantTo(targetY);
+          if (targetSectionId) {
+            const sec = document.getElementById(targetSectionId);
+            if (sec) {
+              sec.classList.remove("is-returned");
+              void sec.offsetWidth;
+              sec.classList.add("is-returned");
+              setTimeout(function () { sec.classList.remove("is-returned"); }, 1550);
+            }
+          }
+        });
+      }
+
+      btnVoice.addEventListener("click", function () {
+        voiceOn = !voiceOn;
+        btnVoice.classList.toggle("is-on", voiceOn);
+        btnVoice.textContent = voiceOn ? "Ses: Açık" : "Sesli Rehber";
+        if (voiceOn) speakNow(narratorTextEl.textContent || storyScripts[currentSlide]);
+        else stopTypeAndSpeech();
+      });
+
+      btnAuto.addEventListener("click", function () {
+        autoTourOn = !autoTourOn;
+        btnAuto.classList.toggle("is-on", autoTourOn);
+        btnAuto.textContent = autoTourOn ? "Oto-Tur: Açık" : "Kendi İlerle";
+        if (autoTourOn) startAutoProgress();
+        else stopAutoProgress();
+      });
+
+      document.getElementById("btnTekrarDinle").addEventListener("click", function () {
+        say(storyScripts[currentSlide], slides[currentSlide].getAttribute("data-title"));
+      });
+      document.getElementById("btnBaslangicOto").addEventListener("click", function () {
+        autoTourOn = true;
+        btnAuto.classList.add("is-on");
+        btnAuto.textContent = "Oto-Tur: Açık";
+        voiceOn = true;
+        btnVoice.classList.add("is-on");
+        btnVoice.textContent = "Ses: Açık";
+        goToSlide(1, true);
+      });
+
+      document.getElementById("btnSunumAc").addEventListener("click", function () { openDeck(0, false, this); });
+      document.getElementById("btnHeroSunum").addEventListener("click", function () { openDeck(0, false, this); });
+      document.getElementById("btnFooterSunum").addEventListener("click", function () { openDeck(0, false, this); });
+      document.getElementById("btnOtoBaslat").addEventListener("click", function () { openDeck(0, true, this); });
+      document.getElementById("btnSunumKapat").addEventListener("click", closeDeck);
+      document.getElementById("btnSergiyeDon").addEventListener("click", closeDeck);
+      document.getElementById("btnBasaDon").addEventListener("click", function () { resetAll(); goToSlide(0, true); });
+      btnPrev.addEventListener("click", function () { goToSlide(currentSlide - 1, true); });
+      btnNext.addEventListener("click", function () { goToSlide(currentSlide + 1, true); });
+
+      document.querySelectorAll("[data-jump-slide]").forEach(function (btn) {
+        btn.addEventListener("click", function () { goToSlide(parseInt(btn.getAttribute("data-jump-slide"), 10), true); });
+      });
+      document.querySelectorAll("[data-open-slide]").forEach(function (btn) {
+        btn.addEventListener("click", function () { openDeck(parseInt(btn.getAttribute("data-open-slide"), 10), false, btn); });
+      });
+
+      function doPrint() {
+        if (overlay.classList.contains("is-open")) closeDeck();
+        window.print();
+      }
+      document.getElementById("btnYazdir").addEventListener("click", doPrint);
+      document.getElementById("btnFooterYazdir").addEventListener("click", doPrint);
+      document.getElementById("btnSunumYazdir").addEventListener("click", doPrint);
+
+      document.addEventListener("keydown", function (e) {
+        if (!overlay.classList.contains("is-open")) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); goToSlide(currentSlide + 1, true); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goToSlide(currentSlide - 1, true); }
+        else if (e.key === "Home") { e.preventDefault(); goToSlide(0, true); }
+        else if (e.key === "End") { e.preventDefault(); goToSlide(slides.length - 1, true); }
+        else if (e.key === "Escape") { e.preventDefault(); closeDeck(); }
+      });
+
+      resetAll();
+      goToSlide(0, false);
+    })();
+  </script>
+</body>
+</html>

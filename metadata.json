@@ -1,0 +1,6 @@
+{
+  "name": "Türk Dünyası Dijital Sergisi",
+  "description": "Türk dünyasının ortak değerlerini, şahsiyetlerini, eserlerini, mutfağını, müziğini ve geleneklerini tanıtan tek dosyalık bireysel dijital sergi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
